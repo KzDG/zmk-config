@@ -19,7 +19,7 @@ The keyboard only sends key codes, and your computer turns them into Thai with i
 ![Base layer](docs/img/layer-base.svg)
 
 - Alphas and outer columns: <kbd>Tab</kbd>, <kbd>Shift</kbd>, <kbd>[</kbd> (บ), <kbd>'</kbd> (ง), <kbd>;</kbd> (ว)
-- **Left home outer key:** tap for **EN/TH** (sends <kbd>Win/⌘ + Space</kbd>), hold for **Ctrl**
+- **Left home outer key:** tap for **EN/TH** (sends <kbd>Ctrl + Space</kbd>), hold for **Ctrl**
 - **Right bottom outer key:** tap for <kbd>]</kbd> (**ล**), hold for **Right Shift**
 - **Thumbs:** left <kbd>Win/⌘</kbd> <kbd>Fn1</kbd> <kbd>Space</kbd>, right <kbd>⌫</kbd> <kbd>Fn2</kbd> <kbd>Enter</kbd> (hold for **Alt/⌥**)
 
@@ -61,7 +61,7 @@ Not on Kedmanee at all: ๏ ๚ ๛. Thai mode also has no `@ # $ & * = ; : { } 
 ### Layer 0: Base, shared by both languages
 
 1. The alphas and outer columns are the same as a standard QWERTY board: <kbd>Tab</kbd>, <kbd>Shift</kbd>, <kbd>[</kbd> (บ), <kbd>'</kbd> (ง), <kbd>;</kbd> (ว).
-2. Left home-row outer key: **tap** sends the EN/TH macro (<kbd>Win/⌘ + Space</kbd>), **hold** gives Ctrl.
+2. Left home-row outer key: **tap** sends <kbd>Ctrl + Space</kbd> to switch EN/TH, **hold** gives Ctrl.
 3. Right bottom outer key: **tap** <kbd>]</kbd> (ล), **hold** Right Shift.
 4. Thumbs, left: <kbd>Win/⌘</kbd> <kbd>Fn1</kbd> <kbd>Space</kbd>. Right: <kbd>⌫</kbd> <kbd>Fn2</kbd> and <kbd>Enter</kbd> (hold for Alt/⌥).
 
@@ -92,7 +92,7 @@ This board runs **ZMK**, since nice!nano is a wireless controller. The table is 
 
 | Firmware | What works |
 |---|---|
-| **ZMK (nice!nano, this repo)** | Everything here. EN/TH is a hold-tap that taps `LG(SPACE)` and holds Ctrl, with no macro needed. |
+| **ZMK (nice!nano, this repo)** | Everything here. EN/TH is a hold-tap that taps `LC(SPACE)` (Ctrl + Space) and holds Ctrl, with no macro needed. |
 | Vial (wired) | Everything. Build EN/TH plus Ctrl as a Tap Dance: tap sends the macro, hold sends Ctrl. |
 | VIA (wired) | Mod-tap only works with plain keys, not macros. Use <kbd>]</kbd>/Shift and Enter/Alt as mod-taps. Make the left home outer key plain Ctrl, and put EN/TH on a Fn2 key. |
 
@@ -106,8 +106,8 @@ This board runs **ZMK**, since nice!nano is a wireless controller. The table is 
 
 ## Computer settings
 
-- **Windows:** add Thai Kedmanee. In the input-language hot keys, move "Between input languages" off <kbd>Grave Accent</kbd>, so <kbd>`</kbd> can type _ and %. Leave Num Lock on for the Fn2 numpad.
-- **macOS:** add the Thai input source. To use the same EN/TH key as on Windows, move Spotlight to <kbd>⌥ + Space</kbd> and set "Select the previous input source" to <kbd>⌘ + Space</kbd>.
+- **Windows:** add Thai Kedmanee. In the input-language hot keys, move "Between input languages" off <kbd>Grave Accent</kbd>, so <kbd>`</kbd> can type _ and %. Leave Num Lock on for the Fn2 numpad. Windows doesn't switch languages with <kbd>Ctrl + Space</kbd>, so on Windows press <kbd>Win + Space</kbd>: hold the left outer thumb key and tap Space.
+- **macOS:** add the Thai input source and keep "Select the previous input source" on <kbd>Ctrl + Space</kbd> (the macOS default). That's what the EN/TH key sends.
 
 ---
 

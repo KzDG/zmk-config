@@ -2,7 +2,8 @@
  * Corne 42-key (3x6 + 3 thumbs) on nice!nano v2 - English + Thai Kedmanee
  * Layers: 0 Base, 1 Fn1 (number row, nav), 2 Fn2 (numpad, F-keys, devices)
  * Thai comes from the OS: add Thai Kedmanee on every computer.
- * EN/TH key sends GUI+Space (Win+Space on Windows, Cmd+Space on macOS).
+ * EN/TH key taps Ctrl+Space (macOS: Select the previous input source).
+ * On Windows, switch with Win+Space instead (left outer thumb + Space).
  */
 
 #include <behaviors.dtsi>
@@ -50,7 +51,7 @@
             display-name = "Base";
             bindings = <
 &kp TAB                  &kp Q  &kp W  &kp E  &kp R  &kp T      &kp Y  &kp U  &kp I      &kp O    &kp P     &kp LBKT
-&mt_mod LCTRL LG(SPACE)  &kp A  &kp S  &kp D  &kp F  &kp G      &kp H  &kp J  &kp K      &kp L    &kp SEMI  &kp SQT
+&mt_mod LCTRL LC(SPACE)  &kp A  &kp S  &kp D  &kp F  &kp G      &kp H  &kp J  &kp K      &kp L    &kp SEMI  &kp SQT
 &kp LSHFT                &kp Z  &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &mt_sft RSHFT RBKT
                           &kp LGUI  &mo FN1  &kp SPACE          &kp BSPC  &mo FN2  &mt_mod LALT RET
             >;

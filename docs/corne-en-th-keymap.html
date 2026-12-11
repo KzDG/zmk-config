@@ -127,7 +127,7 @@ kbd{font:inherit;font-size:14px;padding:1px 7px;border-radius:6px;background:lig
 <h3><span class="tag" style="background:#e3e1dc">Layer 0</span>Base, shared by both languages</h3>
 <ol>
 <li>Alphas and the outer columns are the same as the Orca map: <kbd>Tab</kbd>, <kbd>Shift</kbd>, <kbd>[</kbd> (บ), <kbd>'</kbd> (ง), <kbd>;</kbd> (ว).</li>
-<li>Left home-row outer key: <b>tap</b> sends the EN⇄TH macro (<kbd>Win/⌘ + Space</kbd>), <b>hold</b> gives Ctrl.</li>
+<li>Left home-row outer key: <b>tap</b> sends <kbd>Ctrl + Space</kbd> to switch EN⇄TH, <b>hold</b> gives Ctrl.</li>
 <li>Right bottom outer key: <b>tap</b> <kbd>]</kbd> (ล), <b>hold</b> Right Shift.</li>
 <li>Thumbs, left: <kbd>Win/⌘</kbd> <kbd>Fn1</kbd> <kbd>Space</kbd>. Right: <kbd>⌫</kbd> <kbd>Fn2</kbd> and <kbd>Enter</kbd> (hold for Alt/⌥).</li>
 </ol>
@@ -154,7 +154,7 @@ kbd{font:inherit;font-size:14px;padding:1px 7px;border-radius:6px;background:lig
 <table class="cmp stack">
 <thead><tr><th>Firmware</th><th>What works</th></tr></thead>
 <tbody>
-<tr><td>ZMK (nice!nano, yours)</td><td>Everything on this page. The EN⇄TH key is a hold-tap that taps <code>LG(SPACE)</code> and holds Ctrl, with no macro needed. The full keymap is below.</td></tr>
+<tr><td>ZMK (nice!nano, yours)</td><td>Everything on this page. The EN⇄TH key is a hold-tap that taps <code>LC(SPACE)</code> (Ctrl + Space) and holds Ctrl, with no macro needed. The full keymap is below.</td></tr>
 <tr><td>Vial (wired)</td><td>Everything. Build EN⇄TH/Ctrl as a Tap Dance: tap sends the macro, hold sends Ctrl.</td></tr>
 <tr><td>VIA (wired)</td><td>Mod-tap only works with plain keys, not macros. Put <kbd>]</kbd>/Shift and Enter/Alt in as mod-taps. Make the left home outer key plain Ctrl, and put EN⇄TH on a Fn2 key.</td></tr>
 </tbody>
@@ -167,8 +167,8 @@ kbd{font:inherit;font-size:14px;padding:1px 7px;border-radius:6px;background:lig
 </ul>
 <h3>Computer settings</h3>
 <ul>
-<li><b>Windows:</b> add Thai Kedmanee. In the input-language hot keys, move "Between input languages" off <kbd>Grave Accent</kbd> so <kbd>`</kbd> can type _ and %. Leave Num Lock on for the Fn2 numpad.</li>
-<li><b>macOS:</b> add the Thai input source. To use the same EN⇄TH key as on Windows, move Spotlight to <kbd>⌥ + Space</kbd> and set "Select the previous input source" to <kbd>⌘ + Space</kbd>.</li>
+<li><b>Windows:</b> add Thai Kedmanee. In the input-language hot keys, move "Between input languages" off <kbd>Grave Accent</kbd> so <kbd>`</kbd> can type _ and %. Leave Num Lock on for the Fn2 numpad. Windows doesn't switch languages with <kbd>Ctrl + Space</kbd>, so on Windows press <kbd>Win + Space</kbd>: hold the left outer thumb key and tap Space.</li>
+<li><b>macOS:</b> add the Thai input source and keep "Select the previous input source" on <kbd>Ctrl + Space</kbd> (the macOS default). That's what the EN⇄TH key sends.</li>
 </ul>
 <h3>Good to know</h3>
 <ul>
@@ -312,7 +312,8 @@ kbd{font:inherit;font-size:14px;padding:1px 7px;border-radius:6px;background:lig
  * Corne 42-key (3x6 + 3 thumbs) on nice!nano v2 - English + Thai Kedmanee
  * Layers: 0 Base, 1 Fn1 (number row, nav), 2 Fn2 (numpad, F-keys, devices)
  * Thai comes from the OS: add Thai Kedmanee on every computer.
- * EN/TH key sends GUI+Space (Win+Space on Windows, Cmd+Space on macOS).
+ * EN/TH key taps Ctrl+Space (macOS: Select the previous input source).
+ * On Windows, switch with Win+Space instead (left outer thumb + Space).
  */
 
 #include &lt;behaviors.dtsi&gt;
@@ -360,7 +361,7 @@ kbd{font:inherit;font-size:14px;padding:1px 7px;border-radius:6px;background:lig
             display-name = &quot;Base&quot;;
             bindings = &lt;
 &amp;kp TAB                  &amp;kp Q  &amp;kp W  &amp;kp E  &amp;kp R  &amp;kp T      &amp;kp Y  &amp;kp U  &amp;kp I      &amp;kp O    &amp;kp P     &amp;kp LBKT
-&amp;mt_mod LCTRL LG(SPACE)  &amp;kp A  &amp;kp S  &amp;kp D  &amp;kp F  &amp;kp G      &amp;kp H  &amp;kp J  &amp;kp K      &amp;kp L    &amp;kp SEMI  &amp;kp SQT
+&amp;mt_mod LCTRL LC(SPACE)  &amp;kp A  &amp;kp S  &amp;kp D  &amp;kp F  &amp;kp G      &amp;kp H  &amp;kp J  &amp;kp K      &amp;kp L    &amp;kp SEMI  &amp;kp SQT
 &amp;kp LSHFT                &amp;kp Z  &amp;kp X  &amp;kp C  &amp;kp V  &amp;kp B      &amp;kp N  &amp;kp M  &amp;kp COMMA  &amp;kp DOT  &amp;kp FSLH  &amp;mt_sft RSHFT RBKT
                           &amp;kp LGUI  &amp;mo FN1  &amp;kp SPACE          &amp;kp BSPC  &amp;mo FN2  &amp;mt_mod LALT RET
             &gt;;
