@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 365" width="856" height="365" font-family="IBM Plex Sans Thai, Noto Sans Thai, Thonburi, Leelawadee UI, Tahoma, Loma, Garuda, sans-serif">
+<rect width="856" height="365" rx="14" fill="#23262b"/>
+<text x="16" y="353" font-size="13" fill="#c4c8ce">Fn2 (hold right thumb) · numpad sends keypad codes, so digits work in Thai too</text>
+<g transform="rotate(0 44.5 68.1)">
+<rect x="16.0" y="39.6" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="44.5" y="75.3" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">F1</text>
+</g>
+<g transform="rotate(0 106.5 68.1)">
+<rect x="78.0" y="39.6" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="106.5" y="75.3" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">F2</text>
+</g>
+<g transform="rotate(0 168.5 52.0)">
+<rect x="140.0" y="23.4" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="168.5" y="59.2" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">F3</text>
+</g>
+<g transform="rotate(0 230.5 44.5)">
+<rect x="202.0" y="16.0" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="230.5" y="51.7" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">F4</text>
+</g>
+<g transform="rotate(0 292.5 52.0)">
+<rect x="264.0" y="23.4" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="292.5" y="59.2" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">F5</text>
+</g>
+<g transform="rotate(0 354.5 56.9)">
+<rect x="326.0" y="28.4" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="354.5" y="64.1" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">F6</text>
+</g>
+<g transform="rotate(0 44.5 130.1)">
+<rect x="16.0" y="101.6" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="44.5" y="137.3" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">F7</text>
+</g>
+<g transform="rotate(0 106.5 130.1)">
+<rect x="78.0" y="101.6" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="106.5" y="137.3" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">F8</text>
+</g>
+<g transform="rotate(0 168.5 114.0)">
+<rect x="140.0" y="85.4" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="168.5" y="121.2" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">F9</text>
+</g>
+<g transform="rotate(0 230.5 106.5)">
+<rect x="202.0" y="78.0" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="230.5" y="111.9" font-size="15" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">F10</text>
+</g>
+<g transform="rotate(0 292.5 114.0)">
+<rect x="264.0" y="85.4" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="292.5" y="119.4" font-size="15" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">F11</text>
+</g>
+<g transform="rotate(0 354.5 118.9)">
+<rect x="326.0" y="90.4" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="354.5" y="124.3" font-size="15" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">F12</text>
+</g>
+<g transform="rotate(0 44.5 192.1)">
+<rect x="16.0" y="163.6" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="44.5" y="197.5" font-size="15" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">BT1</text>
+</g>
+<g transform="rotate(0 106.5 192.1)">
+<rect x="78.0" y="163.6" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="106.5" y="197.5" font-size="15" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">BT2</text>
+</g>
+<g transform="rotate(0 168.5 176.0)">
+<rect x="140.0" y="147.4" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="168.5" y="181.4" font-size="15" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">BT3</text>
+</g>
+<g transform="rotate(0 230.5 168.5)">
+<rect x="202.0" y="140.0" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="230.5" y="173.9" font-size="15" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">Vol−</text>
+</g>
+<g transform="rotate(0 292.5 176.0)">
+<rect x="264.0" y="147.4" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="292.5" y="181.4" font-size="15" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">Vol+</text>
+</g>
+<g transform="rotate(0 354.5 180.9)">
+<rect x="326.0" y="152.4" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="354.5" y="186.3" font-size="15" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">Play</text>
+</g>
+<g transform="rotate(0 239.8 258.4)">
+<rect x="211.3" y="229.9" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="239.8" y="262.7" font-size="12" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">Studio</text>
+</g>
+<g transform="rotate(7 301.8 262.8)">
+<rect x="273.3" y="234.2" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="301.8" y="268.2" font-size="15" font-weight="700" text-anchor="middle" fill="#16181c" opacity="0.35">Fn1</text>
+</g>
+<g transform="rotate(17 359.5 277.0)">
+<rect x="331.0" y="248.5" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="359.5" y="281.3" font-size="12" font-weight="700" text-anchor="middle" fill="#16181c" opacity="0.35">Space</text>
+</g>
+<g transform="rotate(0 497.1 56.9)">
+<rect x="468.6" y="28.4" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="497.1" y="64.1" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">/</text>
+<text x="474.6" y="79.4" font-size="10" fill="#6b7079" opacity="1">pad</text>
+</g>
+<g transform="rotate(0 559.1 52.0)">
+<rect x="530.6" y="23.4" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="559.1" y="59.2" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">7</text>
+<text x="536.6" y="74.5" font-size="10" fill="#6b7079" opacity="1">pad</text>
+</g>
+<g transform="rotate(0 621.1 44.5)">
+<rect x="592.6" y="16.0" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="621.1" y="51.7" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">8</text>
+<text x="598.6" y="67.0" font-size="10" fill="#6b7079" opacity="1">pad</text>
+</g>
+<g transform="rotate(0 683.1 52.0)">
+<rect x="654.6" y="23.4" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="683.1" y="59.2" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">9</text>
+<text x="660.6" y="74.5" font-size="10" fill="#6b7079" opacity="1">pad</text>
+</g>
+<g transform="rotate(0 745.1 68.1)">
+<rect x="716.6" y="39.6" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="745.1" y="75.3" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">-</text>
+<text x="722.6" y="90.6" font-size="10" fill="#6b7079" opacity="1">pad</text>
+</g>
+<g transform="rotate(0 807.1 68.1)">
+<rect x="778.6" y="39.6" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="807.1" y="72.4" font-size="12" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">BT clr</text>
+</g>
+<g transform="rotate(0 497.1 118.9)">
+<rect x="468.6" y="90.4" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="497.1" y="126.1" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">*</text>
+<text x="474.6" y="141.4" font-size="10" fill="#6b7079" opacity="1">pad</text>
+</g>
+<g transform="rotate(0 559.1 114.0)">
+<rect x="530.6" y="85.4" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="559.1" y="121.2" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">4</text>
+<text x="536.6" y="136.5" font-size="10" fill="#6b7079" opacity="1">pad</text>
+</g>
+<g transform="rotate(0 621.1 106.5)">
+<rect x="592.6" y="78.0" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="621.1" y="113.7" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">5</text>
+<text x="598.6" y="129.0" font-size="10" fill="#6b7079" opacity="1">pad</text>
+</g>
+<g transform="rotate(0 683.1 114.0)">
+<rect x="654.6" y="85.4" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="683.1" y="121.2" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">6</text>
+<text x="660.6" y="136.5" font-size="10" fill="#6b7079" opacity="1">pad</text>
+</g>
+<g transform="rotate(0 745.1 130.1)">
+<rect x="716.6" y="101.6" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="745.1" y="137.3" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">+</text>
+<text x="722.6" y="152.6" font-size="10" fill="#6b7079" opacity="1">pad</text>
+</g>
+<g transform="rotate(0 807.1 130.1)">
+<rect x="778.6" y="101.6" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="807.1" y="134.4" font-size="12" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">USB/BT</text>
+</g>
+<g transform="rotate(0 497.1 180.9)">
+<rect x="468.6" y="152.4" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="497.1" y="188.1" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">0</text>
+<text x="474.6" y="203.4" font-size="10" fill="#6b7079" opacity="1">pad</text>
+</g>
+<g transform="rotate(0 559.1 176.0)">
+<rect x="530.6" y="147.4" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="559.1" y="183.2" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">1</text>
+<text x="536.6" y="198.5" font-size="10" fill="#6b7079" opacity="1">pad</text>
+</g>
+<g transform="rotate(0 621.1 168.5)">
+<rect x="592.6" y="140.0" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="621.1" y="175.7" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">2</text>
+<text x="598.6" y="191.0" font-size="10" fill="#6b7079" opacity="1">pad</text>
+</g>
+<g transform="rotate(0 683.1 176.0)">
+<rect x="654.6" y="147.4" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="683.1" y="183.2" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">3</text>
+<text x="660.6" y="198.5" font-size="10" fill="#6b7079" opacity="1">pad</text>
+</g>
+<g transform="rotate(0 745.1 192.1)">
+<rect x="716.6" y="163.6" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="745.1" y="199.3" font-size="20" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">.</text>
+<text x="722.6" y="214.6" font-size="10" fill="#6b7079" opacity="1">pad</text>
+</g>
+<g transform="rotate(0 807.1 192.1)">
+<rect x="778.6" y="163.6" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="807.1" y="196.4" font-size="12" font-weight="700" text-anchor="middle" fill="#0f7d43" opacity="1">Enter</text>
+</g>
+<g transform="rotate(-17 492.2 277.0)">
+<rect x="463.6" y="248.5" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="492.2" y="284.2" font-size="20" font-weight="700" text-anchor="middle" fill="#16181c" opacity="0.35">⌫</text>
+</g>
+<g transform="rotate(-7 549.8 262.8)">
+<rect x="521.3" y="234.2" width="57.0" height="57.0" rx="9" fill="#4fd68a"/>
+<text x="549.8" y="268.2" font-size="15" font-weight="700" text-anchor="middle" fill="#16181c" opacity="1">Fn2</text>
+</g>
+<g transform="rotate(0 611.8 258.4)">
+<rect x="583.3" y="229.9" width="57.0" height="57.0" rx="9" fill="#efece5"/>
+<text x="611.8" y="262.7" font-size="12" font-weight="700" text-anchor="middle" fill="#16181c" opacity="0.35">Enter</text>
+</g>
+</svg>
