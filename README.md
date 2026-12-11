@@ -1,5 +1,7 @@
 # Keychron Orca echo keymap for English and Thai
 
+> **Branches:** [Overview (`master`)](https://github.com/KzDG/zmk-config/tree/master) · [Corne](https://github.com/KzDG/zmk-config/tree/CORNE-6-en-th-custom-screen) · **Keychron Orca echo** (you are here)
+
 Four layers for the 49-key **Keychron Orca echo** split keyboard with a built-in trackball (International Edition), with **Thai Kedmanee** set in your OS. Every Kedmanee key is reachable, and the most common Thai letters stay on the base layer.
 
 > **Interactive version:** [`docs/orca-echo-en-th-keymap.html`](docs/orca-echo-en-th-keymap.html) lets you switch layers, flip between English and Thai output, toggle Shift, and search for any character. GitHub shows HTML as code, so **download the file and open it in a browser**. The live page is also on Claude: [Orca echo EN TH keymap](https://claude.ai/artifact/4Y6FJ2d1sQMuu5a2sf41ds) (opens only for the owner's account).
