@@ -1,5 +1,7 @@
 # Corne keymap for English and Thai
 
+> **Branches:** [Overview (`master`)](https://github.com/KzDG/zmk-config/tree/master) · **Corne** (you are here) · [Keychron Orca echo](https://github.com/KzDG/zmk-config/tree/ORCA-ECHO-en-th-keymap)
+
 Three layers for a 42-key wireless Corne on **nice!nano v2** controllers (3×6 plus 3 thumb keys a side), with **nice!view** screens on both halves and **Thai Kedmanee** set in your OS. Common Thai letters stay on the base layer, Fn1 is a real number row, and a custom screen shows Bluetooth profiles, both batteries, the layer and held modifiers.
 
 > **Interactive version:** [`docs/corne-en-th-keymap.html`](docs/corne-en-th-keymap.html) lets you switch layers, flip between English and Thai output, toggle Shift, and search for any character. GitHub shows HTML as code, so **download the file and open it in a browser**. The live page is also on Claude: [Corne EN TH keymap](https://claude.ai/artifact/Gk5u4c84dz9M1Bg77Rr5nW) (opens only for the owner's account).
