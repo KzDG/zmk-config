@@ -51,11 +51,12 @@ button{font:inherit}
 #tabs button[data-ly=fn2][aria-pressed=true]{background:#4fd68a;border-color:#4fd68a}
 #tabs button[data-ly=mouse][aria-pressed=true]{background:#79acff;border-color:#79acff}
 #ldesc{color:#c4c8ce;margin:0 0 18px;max-width:80ch}
-.board{--u:clamp(30px,6.4vw,58px);display:flex;justify-content:center;gap:calc(var(--u)*1.1);padding:8px 0 4px}
-.half{position:relative;width:calc(var(--u)*6);height:calc(var(--u)*5.75);flex:none}
+.board{--u:clamp(28px,5.6vw,54px);display:flex;justify-content:center;gap:calc(var(--u)*1.1);padding:8px 0 4px}
+.half{position:relative;width:calc(var(--u)*7.1);height:calc(var(--u)*4.6);flex:none}
 .key{position:absolute;width:calc(var(--u)*.92);height:calc(var(--u)*.92);border-radius:calc(var(--u)*.16);border:0;background:var(--cap);color:var(--capink);box-shadow:inset 0 calc(var(--u)*-.07) 0 rgba(0,0,0,.22),0 2px 0 rgba(0,0,0,.35);display:grid;place-items:center;padding:2px;cursor:pointer;line-height:1.05;overflow:hidden;transition:transform .15s}
 .key .m{font-weight:500;font-size:max(13px,calc(var(--u)*.36));font-style:normal}
 .key.sm .m{font-size:13px;font-weight:500;word-break:break-word;text-align:center}
+.key.nw .m{white-space:nowrap;word-break:normal;letter-spacing:-.03em}
 .key .c{position:absolute;left:5px;bottom:3px;font-size:13px;font-style:normal;color:var(--mut);display:none}
 .roomy .key .c{display:block}
 .ly-fn1 .key:not(.tr) .m{color:var(--red);font-weight:700}
@@ -69,7 +70,9 @@ button{font:inherit}
 .key.new::after{content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--yel);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .key.hi{outline:3px solid var(--yel);outline-offset:2px;z-index:2;animation:pop .5s ease-out}
 @keyframes pop{0%{scale:1.18}100%{scale:1}}
-.ball{position:absolute;left:calc(var(--u)*2.35);top:calc(var(--u)*4.15);width:calc(var(--u)*1.3);height:calc(var(--u)*1.3);border-radius:50%;background:radial-gradient(circle at 34% 30%,#c9ced6,#59606a 55%,#2c3036);box-shadow:0 0 0 calc(var(--u)*.08) #121417}
+.ball{position:absolute;left:calc(var(--u)*.1);top:calc(var(--u)*3.2);width:calc(var(--u)*1.05);height:calc(var(--u)*1.05);border-radius:50%;background:radial-gradient(circle at 34% 30%,#c9ced6,#59606a 55%,#2c3036);box-shadow:0 0 0 calc(var(--u)*.08) #121417}
+.wheel{position:absolute;left:calc(var(--u)*6.4);top:calc(var(--u)*3.3);width:calc(var(--u)*.42);height:calc(var(--u)*.95);border-radius:calc(var(--u)*.12);background:repeating-linear-gradient(to bottom,#3a3f46 0 3px,#22252a 3px 6px);box-shadow:0 0 0 2px #121417}
+.ly-mouse .wheel{box-shadow:0 0 0 2px #79acff}
 .ly-mouse .ball{box-shadow:0 0 0 calc(var(--u)*.08) #79acff}
 .keyl{display:flex;flex-wrap:wrap;gap:6px 18px;color:#c4c8ce;font-size:14px;margin:14px 0 0;justify-content:center}
 .keyl span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--d)}
@@ -83,7 +86,7 @@ button{font:inherit}
 .chip{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px 6px 6px;border-radius:10px;border:1px solid #4a4f57;background:#2e3238;color:#e3e1dc;cursor:pointer;text-align:left}
 .chip .ch{display:grid;place-items:center;min-width:36px;height:36px;border-radius:8px;background:var(--cap);color:var(--capink);font-size:20px;font-weight:500}
 .chip.miss{opacity:.6;cursor:default}
-@media(max-width:600px){.board{flex-direction:column;align-items:center;--u:min(54px,calc((100vw - 48px)/6.3))}.half.l{height:calc(var(--u)*4.7)}}
+@media(max-width:600px){.board{flex-direction:column;align-items:center;--u:min(50px,calc((100vw - 48px)/7.3))}.half.l{height:calc(var(--u)*4.6)}}
 </style>
 <section class="band desk" aria-label="Interactive keymap"><div class="wrap">
 <div class="ctl">
@@ -125,24 +128,26 @@ kbd{font:inherit;font-size:14px;padding:1px 7px;border-radius:6px;background:lig
 <h2>Set it up in Keychron Launcher</h2>
 <h3><span class="tag" style="background:#e3e1dc">Layer 0</span>Base, shared by both languages</h3>
 <ol>
-<li>Left home-row outer key: a macro named <b>EN⇄TH</b> that sends <kbd>Win/⌘ + Space</kbd>. That's the same key code on Windows and Mac, so one key works on both laptops (see the Mac note on the right).</li>
-<li>Top-right key (printed Delete): change to <kbd>[</kbd>, which is บ in Thai. Delete moves to Fn1.</li>
-<li>Right bottom row (the <kbd>-</kbd> key and M1–M4): <kbd>-</kbd> <kbd>]</kbd> <kbd>=</kbd> <kbd>\</kbd> <kbd>`</kbd>, which type ข ล ช ฃ _ in Thai. If <kbd>-</kbd> has hold-for-Ctrl, remove it so a quick ข never fires Ctrl.</li>
-<li>Keep the thumbs: Fn1 and Space on the left, Backspace and Enter on the right.</li>
+<li><b>Caps</b> (the key beside B): a macro named <b>EN⇄TH</b> that sends <kbd>Ctrl + Space</kbd>, the macOS shortcut for switching input sources. On Windows, press <kbd>⌘/Win + Space</kbd> instead, using the ⌘ key and the left thumb key.</li>
+<li><b>Right-side B</b> (the extra B to the left of N): change to <kbd>[</kbd>, which is บ in Thai.</li>
+<li><b>Right home row:</b> after L, set <kbd>;</kbd> (ว), then change the <b>Enter</b> key to <kbd>'</kbd> (ง). Enter moves to the <b>right thumb key</b> beside the trackball.</li>
+<li><b>M1–M4:</b> <kbd>]</kbd> (ล), <kbd>=</kbd> (ช), <kbd>\</kbd> (ฃ) and <b>Right Shift</b>. The Orca echo has no right Shift, and Thai needs one for left-hand shifted letters.</li>
+<li><b>Keep as printed:</b> Esc top-left, Backspace top-right, <kbd>-</kbd> (ข) at the end of the right bottom letter row, Ctrl, Opt, ⌘, Fn2 and Fn1, and Space on the left thumb.</li>
 </ol>
 <h3><span class="tag" style="background:#ff7a68">Layer 1</span>Fn1, hold</h3>
 <ol>
-<li>Top row: <kbd>Esc</kbd> <kbd>1</kbd>–<kbd>5</kbd> | <kbd>6</kbd>–<kbd>0</kbd> <kbd>Del</kbd>. Use the plain number-row codes, not numpad codes. In Thai mode these type ๅ / - ภ ถ ุ ึ ค ต จ.</li>
+<li>Top row: <kbd>`</kbd> <kbd>1</kbd>–<kbd>5</kbd> | <kbd>6</kbd>–<kbd>0</kbd> <kbd>Del</kbd>. That's <kbd>`</kbd> on the Esc key and Delete on Backspace. Use the plain number-row codes, not numpad codes. In Thai mode these type _ ๅ / - ภ ถ ุ ึ ค ต จ.</li>
 <li>Arrows on <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd>, and Home, PgUp, PgDn, End on the left home row.</li>
+<li>The printed red legends show a numpad on Fn1. This map moves that numpad to Fn2, so the red legends won't match.</li>
 </ol>
 <h3><span class="tag" style="background:#4fd68a">Layer 2</span>Fn2, hold</h3>
 <ol>
-<li>Right hand: a numpad that sends keypad codes (KP 0–9, <kbd>.</kbd> <kbd>/</kbd> <kbd>*</kbd> <kbd>-</kbd> <kbd>+</kbd> Enter). These type real digits even while Thai is on.</li>
-<li>Left hand: F1–F12. On the bottom row, the device keys <kbd>BT1</kbd> <kbd>BT2</kbd> <kbd>BT3</kbd> <kbd>2.4G</kbd> go under Z X C V, then Mute and Play/Pause. Volume goes on the right bottom row.</li>
+<li>Right hand: a numpad on keypad codes, in the same spots as the printed red numbers: 7 8 9 on U I O, 4 5 6 on J K L, 1 2 3 on M , . and 0 on M1. It types real digits even while Thai is on.</li>
+<li>Left hand: F1–F12. On the bottom letter row, the device keys <kbd>BT1</kbd> <kbd>BT2</kbd> <kbd>BT3</kbd> <kbd>2.4G</kbd> go under Z X C V, then Mute on B and Play/Pause on Caps. Volume goes on M3 and M4.</li>
 <li>If Launcher can't put the device keys on this layer, keep Keychron's default device-switch combo and only move the other keys.</li>
 </ol>
 <h3><span class="tag" style="background:#79acff">Layer 3</span>Mouse</h3>
-<ol><li>Turn on Auto Mouse Layer with Layer 3 as the target. <kbd>J</kbd> is left click, <kbd>K</kbd> right click, <kbd>U</kbd> middle click, and <kbd>H</kbd>/<kbd>L</kbd> are back and forward.</li></ol>
+<ol><li>Turn on Auto Mouse Layer with Layer 3 as the target. <kbd>J</kbd> is left click, <kbd>K</kbd> right click, <kbd>U</kbd> middle click, and <kbd>H</kbd>/<kbd>L</kbd> are back and forward. The wheel by the left thumb scrolls.</li></ol>
 </div>
 <div>
 <h2>Set up your laptops</h2>
@@ -155,20 +160,21 @@ kbd{font:inherit;font-size:14px;padding:1px 7px;border-radius:6px;background:lig
 <h3>Windows</h3>
 <ul>
 <li>Add the Thai language, with <b>Thai Kedmanee</b> as the keyboard.</li>
-<li>In the input-language hot keys, move "Between input languages" off <kbd>Grave Accent</kbd> (choose <kbd>Left Alt + Shift</kbd>, or leave it unassigned). That way <kbd>`</kbd> can type _ and % in Thai. <kbd>Win + Space</kbd> already switches languages, which is what the EN⇄TH key sends.</li>
+<li>In the input-language hot keys, move "Between input languages" off <kbd>Grave Accent</kbd> (choose <kbd>Left Alt + Shift</kbd>, or leave it unassigned). That way <kbd>`</kbd> can type _ and % in Thai.</li>
+<li>Windows doesn't switch languages with <kbd>Ctrl + Space</kbd>, so on Windows press <kbd>⌘/Win + Space</kbd>: the ⌘ key and the left thumb key.</li>
 <li>Leave Num Lock on, or the Fn2 numpad will act as arrow keys.</li>
 </ul>
 <h3>macOS</h3>
 <ul>
 <li>Add the <b>Thai</b> input source. Its layout is Kedmanee.</li>
-<li>To use the same EN⇄TH key as on Windows, move Spotlight to <kbd>⌥ + Space</kbd>, then set "Select the previous input source" to <kbd>⌘ + Space</kbd>. If you'd rather keep Spotlight where it is, add a second macro sending <kbd>Ctrl + Space</kbd> on a free Fn2 key, and use that one on the Mac.</li>
+<li>Keep "Select the previous input source" on <kbd>Ctrl + Space</kbd> (the macOS default). That's what the EN⇄TH key sends.</li>
 </ul>
 <h3>Good to know</h3>
 <ul>
 <li>Kedmanee has no <kbd>@</kbd> <kbd>#</kbd> <kbd>$</kbd> <kbd>&amp;</kbd> <kbd>*</kbd> <kbd>=</kbd> <kbd>;</kbd> <kbd>:</kbd> <kbd>[</kbd> <kbd>]</kbd> <kbd>{</kbd> <kbd>}</kbd> <kbd>&lt;</kbd> <kbd>&gt;</kbd>. Switch to English for email addresses, URLs and code. Digits and <kbd>. / * - +</kbd> still work in Thai through the Fn2 numpad.</li>
 <li>๏ ๚ ๛ aren't on Kedmanee at all.</li>
-<li>Thai uses Shift a lot. Press Shift with the opposite hand: the right Shift for left-hand characters such as ฤ ฆ ฏ โ ฌ, and the left Shift for right-hand ones such as ณ ศ ษ ซ.</li>
-<li>The physical grid here is pieced together from reviews and Keychron's description, so the bottom-row and thumb positions on your unit may differ a little. Keep the same assignments and put each one on the nearest key.</li>
+<li>Thai uses Shift a lot. Press Shift with the opposite hand: the right Shift (M4) for left-hand characters such as ฤ ฆ ฏ โ ฌ, and the left Shift for right-hand ones such as ณ ศ ษ ซ.</li>
+<li>The grid follows Keychron's product photo of the International Edition. If a key on your unit sits differently, keep the same assignment and put it on the nearest key.</li>
 <li>The printed legends won't match this map. Keep this page open, or label the changed keys.</li>
 </ul>
 </div>
@@ -189,22 +195,24 @@ kbd{font:inherit;font-size:14px;padding:1px 7px;border-radius:6px;background:lig
 <h2>ZMK config</h2>
 <p>The same layout as a ZMK keymap. Keychron's supported way to remap the Orca echo is Launcher. I couldn't confirm that Keychron publishes its ZMK board files, so treat this as the exact spec to enter in Launcher, or as a starting point if you build from Keychron's source.</p>
 <ul>
-<li>Bindings follow the drawing above, not the board's matrix. If you build it, reorder each line to match Keychron's default keymap.</li>
+<li>Bindings follow the drawing above (Keychron's product photo), not the board's matrix. If you build it, reorder each line to match Keychron's default keymap.</li>
 <li>The 2.4G slot and the automatic mouse layer are Keychron-specific. Set them in Launcher.</li>
 <li>Mouse clicks (<code>&amp;mkp</code>) need <code>CONFIG_ZMK_POINTING=y</code>.</li>
 </ul>
 <div class="codehead"><span>orca_echo.keymap</span><button id="copy">Copy</button></div>
 <pre><code id="zmk">/*
- * Keychron Orca echo (49 keys) - English + Thai Kedmanee
+ * Keychron Orca echo (49 keys, International Edition) - English + Thai Kedmanee
  * REFERENCE: Keychron&#x27;s supported way to remap is Keychron Launcher.
- * Binding order below follows the drawing on this page:
- *   row 1, row 2, row 3 (6 left + 6 right each), then
- *   left bottom (Ctrl Win Alt Fn2), left thumbs (Fn1 Space),
- *   right bottom (5 keys), right thumbs (Bksp Enter).
+ * Binding order follows Keychron&#x27;s product photo, left to right, top to bottom:
+ *   row 1: L Esc..T (6)            | R Y..Backspace (6)
+ *   row 2: L Tab..G (6)            | R H..Enter (6)
+ *   row 3: L Shift..B, Caps (7)    | R extra B, N..- (7)
+ *   row 4: L Ctrl Opt Cmd Fn2 Fn1, left thumb (6) | R right thumb, M1 M2 M3 M4 (5)
  * If you build from Keychron&#x27;s ZMK source, reorder each line to its matrix.
  *
  * Layers: 0 Base, 1 Fn1 (number row, nav), 2 Fn2 (numpad, F-keys, devices), 3 Mouse
  * Thai comes from the OS: add Thai Kedmanee on every computer.
+ * EN/TH (Caps position) sends Ctrl+Space, the macOS default; on Windows use Win+Space.
  */
 
 #include &lt;behaviors.dtsi&gt;
@@ -224,54 +232,43 @@ kbd{font:inherit;font-size:14px;padding:1px 7px;border-radius:6px;background:lig
         base_layer {
             display-name = &quot;Base&quot;;
             bindings = &lt;
-&amp;kp TAB         &amp;kp Q  &amp;kp W  &amp;kp E  &amp;kp R  &amp;kp T      &amp;kp Y  &amp;kp U  &amp;kp I      &amp;kp O    &amp;kp P     &amp;kp LBKT
-&amp;kp LG(SPACE)   &amp;kp A  &amp;kp S  &amp;kp D  &amp;kp F  &amp;kp G      &amp;kp H  &amp;kp J  &amp;kp K      &amp;kp L    &amp;kp SEMI  &amp;kp SQT
-&amp;kp LSHFT       &amp;kp Z  &amp;kp X  &amp;kp C  &amp;kp V  &amp;kp B      &amp;kp N  &amp;kp M  &amp;kp COMMA  &amp;kp DOT  &amp;kp FSLH  &amp;kp RSHFT
-&amp;kp LCTRL  &amp;kp LGUI  &amp;kp LALT  &amp;mo FN2   &amp;mo FN1  &amp;kp SPACE
-                                                       &amp;kp MINUS  &amp;kp RBKT  &amp;kp EQUAL  &amp;kp BSLH  &amp;kp GRAVE
-                                                       &amp;kp BSPC   &amp;kp RET
+&amp;kp ESC    &amp;kp Q  &amp;kp W  &amp;kp E  &amp;kp R  &amp;kp T                    &amp;kp Y     &amp;kp U  &amp;kp I  &amp;kp O      &amp;kp P    &amp;kp BSPC
+&amp;kp TAB    &amp;kp A  &amp;kp S  &amp;kp D  &amp;kp F  &amp;kp G                    &amp;kp H     &amp;kp J  &amp;kp K  &amp;kp L      &amp;kp SEMI &amp;kp SQT
+&amp;kp LSHFT  &amp;kp Z  &amp;kp X  &amp;kp C  &amp;kp V  &amp;kp B  &amp;kp LC(SPACE)     &amp;kp LBKT  &amp;kp N  &amp;kp M  &amp;kp COMMA  &amp;kp DOT  &amp;kp FSLH  &amp;kp MINUS
+&amp;kp LCTRL  &amp;kp LALT  &amp;kp LGUI  &amp;mo FN2  &amp;mo FN1  &amp;kp SPACE      &amp;kp RET   &amp;kp RBKT  &amp;kp EQUAL  &amp;kp BSLH  &amp;kp RSHFT
             &gt;;
         };
 
         fn1_layer {
             display-name = &quot;Fn1&quot;;
             bindings = &lt;
-&amp;kp ESC   &amp;kp N1    &amp;kp N2     &amp;kp N3     &amp;kp N4   &amp;kp N5      &amp;kp N6    &amp;kp N7    &amp;kp N8  &amp;kp N9     &amp;kp N0  &amp;kp DEL
-&amp;trans    &amp;kp HOME  &amp;kp PG_UP  &amp;kp PG_DN  &amp;kp END  &amp;trans      &amp;kp LEFT  &amp;kp DOWN  &amp;kp UP  &amp;kp RIGHT  &amp;trans  &amp;trans
-&amp;trans    &amp;trans    &amp;trans     &amp;trans     &amp;trans   &amp;trans      &amp;trans    &amp;trans    &amp;trans  &amp;trans     &amp;trans  &amp;trans
-&amp;trans  &amp;trans  &amp;trans  &amp;trans   &amp;trans  &amp;trans
-                                                       &amp;trans  &amp;trans  &amp;trans  &amp;trans  &amp;trans
-                                                       &amp;trans  &amp;trans
+&amp;kp GRAVE  &amp;kp N1    &amp;kp N2     &amp;kp N3     &amp;kp N4   &amp;kp N5             &amp;kp N6    &amp;kp N7    &amp;kp N8  &amp;kp N9     &amp;kp N0  &amp;kp DEL
+&amp;trans     &amp;kp HOME  &amp;kp PG_UP  &amp;kp PG_DN  &amp;kp END  &amp;trans             &amp;kp LEFT  &amp;kp DOWN  &amp;kp UP  &amp;kp RIGHT  &amp;trans  &amp;trans
+&amp;trans     &amp;trans    &amp;trans     &amp;trans     &amp;trans   &amp;trans  &amp;trans     &amp;trans    &amp;trans    &amp;trans  &amp;trans     &amp;trans  &amp;trans  &amp;trans
+&amp;trans     &amp;trans    &amp;trans     &amp;trans     &amp;trans   &amp;trans             &amp;trans    &amp;trans    &amp;trans  &amp;trans     &amp;trans
             &gt;;
         };
 
         fn2_layer {
             display-name = &quot;Fn2&quot;;
             bindings = &lt;
-&amp;kp F1        &amp;kp F2        &amp;kp F3        &amp;kp F4    &amp;kp F5      &amp;kp F6      &amp;kp KP_SLASH     &amp;kp KP_N7  &amp;kp KP_N8  &amp;kp KP_N9  &amp;kp KP_MINUS  &amp;trans
-&amp;kp F7        &amp;kp F8        &amp;kp F9        &amp;kp F10   &amp;kp F11     &amp;kp F12     &amp;kp KP_MULTIPLY  &amp;kp KP_N4  &amp;kp KP_N5  &amp;kp KP_N6  &amp;kp KP_PLUS   &amp;trans
-&amp;bt BT_SEL 0  &amp;bt BT_SEL 1  &amp;bt BT_SEL 2  &amp;none     &amp;kp C_MUTE  &amp;kp C_PP    &amp;trans           &amp;kp KP_N1  &amp;kp KP_N2  &amp;kp KP_N3  &amp;kp KP_ENTER  &amp;trans
-&amp;trans  &amp;trans  &amp;trans  &amp;trans   &amp;trans  &amp;trans
-                                                       &amp;kp C_VOL_DN  &amp;kp KP_N0  &amp;kp KP_DOT  &amp;kp C_VOL_UP  &amp;trans
-                                                       &amp;trans  &amp;trans
+&amp;kp F1   &amp;kp F2        &amp;kp F3        &amp;kp F4        &amp;kp F5   &amp;kp F6                   &amp;kp KP_SLASH     &amp;kp KP_N7  &amp;kp KP_N8  &amp;kp KP_N9  &amp;kp KP_MINUS  &amp;trans
+&amp;kp F7   &amp;kp F8        &amp;kp F9        &amp;kp F10       &amp;kp F11  &amp;kp F12                  &amp;kp KP_MULTIPLY  &amp;kp KP_N4  &amp;kp KP_N5  &amp;kp KP_N6  &amp;kp KP_PLUS   &amp;trans
+&amp;trans   &amp;bt BT_SEL 0  &amp;bt BT_SEL 1  &amp;bt BT_SEL 2  &amp;none    &amp;kp C_MUTE  &amp;kp C_PP     &amp;trans  &amp;trans  &amp;kp KP_N1  &amp;kp KP_N2  &amp;kp KP_N3  &amp;kp KP_ENTER  &amp;trans
+&amp;trans   &amp;trans        &amp;trans        &amp;trans        &amp;trans   &amp;trans                   &amp;trans  &amp;kp KP_N0  &amp;kp KP_DOT  &amp;kp C_VOL_DN  &amp;kp C_VOL_UP
             &gt;;
-            // &amp;none above = 2.4G slot. The dongle switch is Keychron-specific;
-            // set it in Launcher (no standard ZMK behavior for it).
+            // &amp;none = 2.4G slot. The dongle switch is Keychron-specific; set it in Launcher.
         };
 
         mouse_layer {
             display-name = &quot;Mouse&quot;;
             bindings = &lt;
-&amp;trans  &amp;trans  &amp;trans  &amp;trans  &amp;trans  &amp;trans      &amp;trans    &amp;mkp MCLK  &amp;trans     &amp;trans    &amp;trans  &amp;trans
-&amp;trans  &amp;trans  &amp;trans  &amp;trans  &amp;trans  &amp;trans      &amp;mkp MB4  &amp;mkp LCLK  &amp;mkp RCLK  &amp;mkp MB5  &amp;trans  &amp;trans
-&amp;trans  &amp;trans  &amp;trans  &amp;trans  &amp;trans  &amp;trans      &amp;trans    &amp;trans     &amp;trans     &amp;trans    &amp;trans  &amp;trans
-&amp;trans  &amp;trans  &amp;trans  &amp;trans   &amp;trans  &amp;trans
-                                                       &amp;trans  &amp;trans  &amp;trans  &amp;trans  &amp;trans
-                                                       &amp;trans  &amp;trans
+&amp;trans  &amp;trans  &amp;trans  &amp;trans  &amp;trans  &amp;trans                &amp;trans    &amp;mkp MCLK  &amp;trans     &amp;trans    &amp;trans  &amp;trans
+&amp;trans  &amp;trans  &amp;trans  &amp;trans  &amp;trans  &amp;trans                &amp;mkp MB4  &amp;mkp LCLK  &amp;mkp RCLK  &amp;mkp MB5  &amp;trans  &amp;trans
+&amp;trans  &amp;trans  &amp;trans  &amp;trans  &amp;trans  &amp;trans  &amp;trans        &amp;trans    &amp;trans     &amp;trans     &amp;trans    &amp;trans  &amp;trans  &amp;trans
+&amp;trans  &amp;trans  &amp;trans  &amp;trans  &amp;trans  &amp;trans                &amp;trans    &amp;trans     &amp;trans     &amp;trans    &amp;trans
             &gt;;
-            // Auto-switch to this layer when the trackball moves: turn on
-            // Auto Mouse Layer in Launcher, or in ZMK add the zip_temp_layer
-            // input processor to the trackball listener (MOUSE, ~600 ms).
+            // Auto-switch here when the trackball moves: turn on Auto Mouse Layer in Launcher.
         };
     };
 };
@@ -281,23 +278,23 @@ kbd{font:inherit;font-size:14px;padding:1px 7px;border-radius:6px;background:lig
 <script>
 {
 const LY={
-base:{l:[['Tab','q','w','e','r','t'],['LANG','a','s','d','f','g'],['Shift','z','x','c','v','b'],['Ctrl','Win','Alt','Fn2'],['Fn1','Space']],
-      r:[['y','u','i','o','p','['],['h','j','k','l',';',"'"],['n','m',',','.','/','Shift'],['-',']','=','\\','`'],['Bksp','Enter']]},
-fn1:{l:[['Esc','1','2','3','4','5'],['','Home','PgUp','PgDn','End',''],['','','','','',''],['','','',''],['','']],
-     r:[['6','7','8','9','0','Del'],['Left','Down','Up','Right','',''],['','','','','',''],['','','','',''],['','']]},
-fn2:{l:[['F1','F2','F3','F4','F5','F6'],['F7','F8','F9','F10','F11','F12'],['BT1','BT2','BT3','24G','Mute','Play'],['','','',''],['','']],
-     r:[['KP/','KP7','KP8','KP9','KP-',''],['KP*','KP4','KP5','KP6','KP+',''],['','KP1','KP2','KP3','KPEnter',''],['VolDn','KP0','KP.','VolUp',''],['','']]},
-mouse:{l:[['','','','','',''],['','','','','',''],['','','','','',''],['','','',''],['','']],
-     r:[['','MClick','','','',''],['Back','LClick','RClick','Fwd','',''],['','','','','',''],['','','','',''],['','']]}
+base:{l:[['Esc','q','w','e','r','t'],['Tab','a','s','d','f','g'],['Shift','z','x','c','v','b','LANG'],['Ctrl','Alt','Win','Fn2','Fn1'],['Space']],
+      r:[['y','u','i','o','p','Bksp'],['h','j','k','l',';',"'"],['[','n','m',',','.','/','-'],['Enter',']','=','\\','RShift']]},
+fn1:{l:[['`','1','2','3','4','5'],['','Home','PgUp','PgDn','End',''],['','','','','','',''],['','','','',''],['']],
+     r:[['6','7','8','9','0','Del'],['Left','Down','Up','Right','',''],['','','','','','',''],['','','','','']]},
+fn2:{l:[['F1','F2','F3','F4','F5','F6'],['F7','F8','F9','F10','F11','F12'],['','BT1','BT2','BT3','24G','Mute','Play'],['','','','',''],['']],
+     r:[['KP/','KP7','KP8','KP9','KP-',''],['KP*','KP4','KP5','KP6','KP+',''],['','','KP1','KP2','KP3','KPEnter',''],['','KP0','KP.','VolDn','VolUp']]},
+mouse:{l:[['','','','','',''],['','','','','',''],['','','','','','',''],['','','','',''],['']],
+     r:[['','MClick','','','',''],['Back','LClick','RClick','Fwd','',''],['','','','','','',''],['','','','','']]}
 };
-const LDESC={base:'Base layer for both languages: letters plus every Kedmanee key except the number row.',fn1:'Hold Fn1 with your left thumb for the number row: 1–0 in English, ๅ / - ภ ถ ุ ึ ค ต จ in Thai. Arrows are on H J K L.',fn2:'Hold Fn2 for a numpad that sends keypad codes, so digits stay digits in Thai. F1–F12 are on the left, and the device keys BT1–BT3 and 2.4G are under Z X C V.',mouse:'Comes on when the trackball moves (Auto Mouse Layer), with clicks under your right fingers.'};
+const LDESC={base:'Base layer for both languages. Caps (beside B) is EN⇄TH, the right-side B is [ (บ), and M1–M4 are ] = \\ and Right Shift. Enter moves to the thumb key beside the trackball.',fn1:'Hold Fn1 for the number row: ` 1–0 in English, _ ๅ / - ภ ถ ุ ึ ค ต จ in Thai. Arrows are on H J K L.',fn2:'Hold Fn2 for a numpad that sends keypad codes, so digits stay digits in Thai. F1–F12 are on the left, and the device keys BT1–BT3 and 2.4G are under Z X C V.',mouse:'Comes on when the trackball moves (Auto Mouse Layer), with clicks under your right fingers. The left wheel scrolls.'};
 const LNAME={base:'Base',fn1:'Fn1',fn2:'Fn2',mouse:'Mouse'};
 const USS={'`':'~','1':'!','2':'@','3':'#','4':'$','5':'%','6':'^','7':'&','8':'*','9':'(','0':')','-':'_','=':'+','[':'{',']':'}','\\':'|',';':':',"'":'"',',':'<','.':'>','/':'?'};
 const TH={'`':['_','%'],'1':['ๅ','+'],'2':['/','๑'],'3':['-','๒'],'4':['ภ','๓'],'5':['ถ','๔'],'6':['ุ','ู'],'7':['ึ','฿'],'8':['ค','๕'],'9':['ต','๖'],'0':['จ','๗'],'-':['ข','๘'],'=':['ช','๙'],q:['ๆ','๐'],w:['ไ','"'],e:['ำ','ฎ'],r:['พ','ฑ'],t:['ะ','ธ'],y:['ั','ํ'],u:['ี','๊'],i:['ร','ณ'],o:['น','ฯ'],p:['ย','ญ'],'[':['บ','ฐ'],']':['ล',','],'\\':['ฃ','ฅ'],a:['ฟ','ฤ'],s:['ห','ฆ'],d:['ก','ฏ'],f:['ด','โ'],g:['เ','ฌ'],h:['้','็'],j:['่','๋'],k:['า','ษ'],l:['ส','ศ'],';':['ว','ซ'],"'":['ง','.'],z:['ผ','('],x:['ป',')'],c:['แ','ฉ'],v:['อ','ฮ'],b:['ิ','ฺ'],n:['ื','์'],m:['ท','?'],',':['ม','ฒ'],'.':['ใ','ฬ'],'/':['ฝ','ฦ']};
 const KP={KP0:'0',KP1:'1',KP2:'2',KP3:'3',KP4:'4',KP5:'5',KP6:'6',KP7:'7',KP8:'8',KP9:'9','KP.':'.','KP/':'/','KP*':'*','KP-':'-','KP+':'+'};
-const LAB={Tab:'Tab',Shift:'⇧ Shift',Ctrl:'Ctrl',Win:'Win ⌘',Alt:'Alt ⌥',Fn1:'Fn1',Fn2:'Fn2',Space:'Space',Bksp:'⌫',Enter:'Enter',Del:'Del',Esc:'Esc',LANG:'EN⇄TH',Home:'Home',End:'End',PgUp:'PgUp',PgDn:'PgDn',Left:'←',Down:'↓',Up:'↑',Right:'→',KPEnter:'Enter',Mute:'Mute',VolDn:'Vol−',VolUp:'Vol+',Play:'⏯',BT1:'BT1',BT2:'BT2',BT3:'BT3','24G':'2.4G',LClick:'L click',RClick:'R click',MClick:'M click',Back:'Back',Fwd:'Fwd'};
-const NEWB=['LANG','[','-',']','=','\\','`'];
-const SL=[.35,.25,.08,0,.1,.18],SR=[.18,.1,0,.08,.25,.35];
+const LAB={Tab:'Tab',Shift:'⇧ Shift',Ctrl:'Ctrl',Win:'⌘ Win',Alt:'Opt ⌥',RShift:'⇧ Shift',Fn1:'Fn1',Fn2:'Fn2',Space:'Space',Bksp:'⌫',Enter:'Enter',Del:'Del',Esc:'Esc',LANG:'EN⇄TH',Home:'Home',End:'End',PgUp:'PgUp',PgDn:'PgDn',Left:'←',Down:'↓',Up:'↑',Right:'→',KPEnter:'Enter',Mute:'Mute',VolDn:'Vol−',VolUp:'Vol+',Play:'⏯',BT1:'BT1',BT2:'BT2',BT3:'BT3','24G':'2.4G',LClick:'L click',RClick:'R click',MClick:'M click',Back:'Back',Fwd:'Fwd'};
+const NEWB=['LANG','[',']','=','\\',"'",'Enter','RShift'];
+const SL=[.6,.52,.21,0,.05,.07,.1],SR=[.1,.07,.05,0,.21,.52,.6],ROFF=[1,1,0,2];
 const COMB=/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/;
 const st={ly:'base',lang:'th',sh:false,hi:null};
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -306,11 +303,11 @@ const lab=k=>LAB[k]||k;
 const printable=k=>k in TH;
 const us=(k,s)=>/^[a-z]$/.test(k)?(s?k.toUpperCase():k):(k in USS?(s?USS[k]:k):null);
 const out=(k,lang,s)=>{if(!k)return null;if(k in KP)return KP[k];if(!printable(k))return null;return lang==='th'?TH[k][s?1:0]:us(k,s)};
-const pos=(s,r,c)=>{if(r<4){const g=(s==='l'?SL:SR)[c];return{x:c,y:r+g,a:0}}
- if(s==='l')return c===0?{x:4.2,y:3.4,a:8}:{x:5.25,y:3.62,a:15};
- return c===0?{x:.05,y:4.3,a:-10}:{x:1.1,y:4.5,a:-16}};
+const pos=(s,r,c)=>{
+ if(s==='l'){if(r===4)return{x:5.4,y:3.3,a:12};return{x:c===6?6.1:c,y:r+SL[c],a:0}}
+ const col=c+ROFF[r];if(r===3&&c===0)return{x:col,y:3.12,a:-6};return{x:col,y:r+SR[col],a:0}};
 const keyName=(s,r,c)=>{const b=LY.base[s][r][c];return printable(b)?us(b,false).toUpperCase():lab(b)};
-const isNew=(ly,k)=>(ly==='base'&&NEWB.includes(k))||(ly==='fn1'&&/^[0-9]$/.test(k));
+const isNew=(ly,k)=>(ly==='base'&&NEWB.includes(k))||(ly==='fn1'&&/^[0-9`]$/.test(k));
 const board=document.getElementById('board'),Lh=document.getElementById('L'),Rh=document.getElementById('R');
 const det=document.getElementById('det'),chips=document.getElementById('chips'),find=document.getElementById('find');
 
@@ -328,6 +325,7 @@ function keyHTML(s,r,c){
  if(held)cls.push('held');
  if(own&&isNew(st.ly,k))cls.push('new');
  if(o==null&&main.length>3)cls.push('sm');
+ if(k==='LANG')cls.push('nw');
  if(st.hi===s+r+c)cls.push('hi');
  return `<button class="${cls.join(' ')}" data-p="${s}${r}${c}" style="left:calc(var(--u)*${p.x});top:calc(var(--u)*${p.y});transform:rotate(${p.a}deg)" aria-label="${esc(keyName(s,r,c)+' key: '+main)}"><b class="m">${esc(main)}</b><i class="c">${esc(corner)}</i></button>`;
 }
@@ -335,7 +333,7 @@ function renderBoard(){
  board.className='board ly-'+st.ly+(board.classList.contains('roomy')?' roomy':'');
  for(const [s,el] of [['l',Lh],['r',Rh]]){
   let h='';LY.base[s].forEach((row,r)=>row.forEach((_,c)=>{h+=keyHTML(s,r,c)}));
-  if(s==='r')h+='<div class="ball" aria-hidden="true"></div>';
+  if(s==='r')h+='<div class="ball" aria-hidden="true"></div>';else h+='<div class="wheel" aria-hidden="true"></div>';
   el.innerHTML=h;
  }
 }
@@ -359,7 +357,7 @@ function locate(ch){
  const langs=/[\u0E00-\u0E7F]/.test(ch)?['th']:['en','th'];const res=[];
  for(const lang of langs){
   let hit=null;
-  search:for(const ly of ['base','fn1','fn2'])for(const s of ['l','r'])for(let r=0;r<5;r++)for(let c=0;c<LY[ly][s][r].length;c++){
+  search:for(const ly of ['base','fn1','fn2'])for(const s of ['l','r'])for(let r=0;r<LY[ly][s].length;r++)for(let c=0;c<LY[ly][s][r].length;c++){
    const k=LY[ly][s][r][c];if(!k)continue;
    for(const sh of [false,true]){if(sh&&(k in KP))continue;if(out(k,lang,sh)===ch){hit={ly,s,r,c,sh,lang};break search}}
   }

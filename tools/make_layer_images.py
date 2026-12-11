@@ -1,36 +1,39 @@
 # Regenerates docs/img/orca-layer-*.svg for the README. Run: python3 tools/make_layer_images.py
 import html
 LY={
-'base':{'l':[['Tab','q','w','e','r','t'],['LANG','a','s','d','f','g'],['Shift','z','x','c','v','b'],['Ctrl','Win','Alt','Fn2'],['Fn1','Space']],
-        'r':[['y','u','i','o','p','['],['h','j','k','l',';',"'"],['n','m',',','.','/','Shift'],['-',']','=','\\','`'],['Bksp','Enter']]},
-'fn1':{'l':[['Esc','1','2','3','4','5'],['','Home','PgUp','PgDn','End',''],['','','','','',''],['','','',''],['','']],
-       'r':[['6','7','8','9','0','Del'],['Left','Down','Up','Right','',''],['','','','','',''],['','','','',''],['','']]},
-'fn2':{'l':[['F1','F2','F3','F4','F5','F6'],['F7','F8','F9','F10','F11','F12'],['BT1','BT2','BT3','24G','Mute','Play'],['','','',''],['','']],
-       'r':[['KP/','KP7','KP8','KP9','KP-',''],['KP*','KP4','KP5','KP6','KP+',''],['','KP1','KP2','KP3','KPEnter',''],['VolDn','KP0','KP.','VolUp',''],['','']]},
-'mouse':{'l':[['','','','','',''],['','','','','',''],['','','','','',''],['','','',''],['','']],
-       'r':[['','MClick','','','',''],['Back','LClick','RClick','Fwd','',''],['','','','','',''],['','','','',''],['','']]}}
+'base':{'l':[['Esc','q','w','e','r','t'],['Tab','a','s','d','f','g'],['Shift','z','x','c','v','b','LANG'],['Ctrl','Alt','Win','Fn2','Fn1'],['Space']],
+        'r':[['y','u','i','o','p','Bksp'],['h','j','k','l',';',"'"],['[','n','m',',','.','/','-'],['Enter',']','=','\\','RShift']]},
+'fn1':{'l':[['`','1','2','3','4','5'],['','Home','PgUp','PgDn','End',''],['','','','','','',''],['','','','',''],['']],
+       'r':[['6','7','8','9','0','Del'],['Left','Down','Up','Right','',''],['','','','','','',''],['','','','','']]},
+'fn2':{'l':[['F1','F2','F3','F4','F5','F6'],['F7','F8','F9','F10','F11','F12'],['','BT1','BT2','BT3','24G','Mute','Play'],['','','','',''],['']],
+       'r':[['KP/','KP7','KP8','KP9','KP-',''],['KP*','KP4','KP5','KP6','KP+',''],['','','KP1','KP2','KP3','KPEnter',''],['','KP0','KP.','VolDn','VolUp']]},
+'mouse':{'l':[['','','','','',''],['','','','','',''],['','','','','','',''],['','','','',''],['']],
+       'r':[['','MClick','','','',''],['Back','LClick','RClick','Fwd','',''],['','','','','','',''],['','','','','']]}}
 HOLD={}
 USS={'`':'~','1':'!','2':'@','3':'#','4':'$','5':'%','6':'^','7':'&','8':'*','9':'(','0':')','-':'_','=':'+','[':'{',']':'}','\\':'|',';':':',"'":'"',',':'<','.':'>','/':'?'}
 TH={'`':['_','%'],'1':['ๅ','+'],'2':['/','๑'],'3':['-','๒'],'4':['ภ','๓'],'5':['ถ','๔'],'6':['ุ','ู'],'7':['ึ','฿'],'8':['ค','๕'],'9':['ต','๖'],'0':['จ','๗'],'-':['ข','๘'],'=':['ช','๙'],'q':['ๆ','๐'],'w':['ไ','"'],'e':['ำ','ฎ'],'r':['พ','ฑ'],'t':['ะ','ธ'],'y':['ั','ํ'],'u':['ี','๊'],'i':['ร','ณ'],'o':['น','ฯ'],'p':['ย','ญ'],'[':['บ','ฐ'],']':['ล',','],'\\':['ฃ','ฅ'],'a':['ฟ','ฤ'],'s':['ห','ฆ'],'d':['ก','ฏ'],'f':['ด','โ'],'g':['เ','ฌ'],'h':['้','็'],'j':['่','๋'],'k':['า','ษ'],'l':['ส','ศ'],';':['ว','ซ'],"'":['ง','.'],'z':['ผ','('],'x':['ป',')'],'c':['แ','ฉ'],'v':['อ','ฮ'],'b':['ิ','ฺ'],'n':['ื','์'],'m':['ท','?'],',':['ม','ฒ'],'.':['ใ','ฬ'],'/':['ฝ','ฦ']}
 KP={f'KP{i}':str(i) for i in range(10)}; KP.update({'KP.':'.','KP/':'/','KP*':'*','KP-':'-','KP+':'+'})
-LAB={'Tab':'Tab','Shift':'Shift','Win':'Win/⌘','Fn1':'Fn1','Fn2':'Fn2','Space':'Space','Bksp':'⌫','Enter':'Enter','Del':'Del','Esc':'Esc','LANG':'EN/TH','Home':'Home','End':'End','PgUp':'PgUp','PgDn':'PgDn','Left':'←','Down':'↓','Up':'↑','Right':'→','KPEnter':'Enter','VolDn':'Vol−','VolUp':'Vol+','Play':'Play','BT1':'BT1','BT2':'BT2','BT3':'BT3','BTCLR':'BT clr','OUT':'USB/BT','Ctrl':'Ctrl','Alt':'Alt/⌥','24G':'2.4G','Mute':'Mute','LClick':'L click','RClick':'R click','MClick':'M click','Back':'Back','Fwd':'Fwd','F10':'F10','F11':'F11','F12':'F12'}
+LAB={'Tab':'Tab','Shift':'Shift','Win':'⌘/Win','Fn1':'Fn1','Fn2':'Fn2','Space':'Space','Bksp':'⌫','Enter':'Enter','Del':'Del','Esc':'Esc','LANG':'EN/TH','Home':'Home','End':'End','PgUp':'PgUp','PgDn':'PgDn','Left':'←','Down':'↓','Up':'↑','Right':'→','KPEnter':'Enter','VolDn':'Vol−','VolUp':'Vol+','Play':'Play','BT1':'BT1','BT2':'BT2','BT3':'BT3','BTCLR':'BT clr','OUT':'USB/BT','Ctrl':'Ctrl','Alt':'Opt/⌥','RShift':'Shift','24G':'2.4G','Mute':'Mute','LClick':'L click','RClick':'R click','MClick':'M click','Back':'Back','Fwd':'Fwd','F10':'F10','F11':'F11','F12':'F12'}
 COMB=set(chr(c) for c in list(range(0x0E31,0x0E32))+list(range(0x0E34,0x0E3B))+list(range(0x0E47,0x0E4F)))
 disp=lambda c: '◌'+c if c in COMB else c
-SL=[.35,.25,.08,0,.1,.18]; SR=[.18,.1,0,.08,.25,.35]
+SL=[.6,.52,.21,0,.05,.07,.1]; SR=[.1,.07,.05,0,.21,.52,.6]; ROFF=[1,1,0,2]
 def pos(s,r,c):
-    if r<4: return (c,r+(SL if s=='l' else SR)[c],0)
-    if s=='l': return (4.2,3.4,8) if c==0 else (5.25,3.62,15)
-    return (0.05,4.3,-10) if c==0 else (1.1,4.5,-16)
-NEW={'base':{'LANG','[','-',']','=','\\','`'},'fn1':set('0123456789')}
+    if s=='l':
+        if r==4: return (5.4,3.3,12)
+        return (6.1 if c==6 else c, r+SL[c], 0)
+    col=c+ROFF[r]
+    if r==3 and c==0: return (col,3.12,-6)
+    return (col, r+SR[col], 0)
+NEW={'base':{'LANG','[',']','=','\\',"'",'Enter','RShift'},'fn1':set('0123456789`')}
 ACC={'base':'#16181c','fn1':'#c8321f','fn2':'#0f7d43','mouse':'#1c58c7'}
-U=62; GAP=1.3*U; PAD=16
+U=62; GAP=1.1*U; PAD=16
 FONT="IBM Plex Sans Thai, Noto Sans Thai, Thonburi, Leelawadee UI, Tahoma, Loma, Garuda, sans-serif"
 def svg(ly,title):
-    W=int(PAD*2+12*U+GAP); H=int(PAD*2+5.75*U+30)
+    W=int(PAD*2+14.2*U+GAP); H=int(PAD*2+4.6*U+30)
     out=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{FONT}">',
          f'<rect width="{W}" height="{H}" rx="14" fill="#23262b"/>',
          f'<text x="{PAD}" y="{H-12}" font-size="13" fill="#c4c8ce">{html.escape(title)}</text>']
-    for s,ox in (('l',PAD),('r',PAD+6*U+GAP)):
+    for s,ox in (('l',PAD),('r',PAD+7.1*U+GAP)):
         for r,row in enumerate(LY['base'][s]):
             for c,b in enumerate(row):
                 own=LY[ly][s][r][c]; k=own or b
@@ -59,15 +62,18 @@ def svg(ly,title):
                     g.append(f'<text x="{X+w/2:.1f}" y="{Y+w/2+fs*.36+(6 if hold else 0):.1f}" font-size="{fs}" font-weight="700" text-anchor="middle" fill="{ink}" opacity="{op}">{html.escape(lab)}</text>')
                     if k in KP: g.append(f'<text x="{X+6:.1f}" y="{Y+w-6:.1f}" font-size="10" fill="#6b7079" opacity="{op}">pad</text>')
                 g.append('</g>'); out+= g
-    bx=PAD+6*U+GAP+2.35*U; by=PAD+4.15*U; d=1.3*U
+    bx=PAD+7.1*U+GAP+.1*U; by=PAD+3.2*U; d=1.05*U
     ring='#79acff' if ly=='mouse' else '#121417'
     out.append(f'<circle cx="{bx+d/2:.1f}" cy="{by+d/2:.1f}" r="{d/2+4:.1f}" fill="{ring}"/><circle cx="{bx+d/2:.1f}" cy="{by+d/2:.1f}" r="{d/2:.1f}" fill="#7c838c"/><circle cx="{bx+d*.38:.1f}" cy="{by+d*.34:.1f}" r="{d*.16:.1f}" fill="#c9ced6"/>')
+    wx=PAD+6.4*U; wy=PAD+3.3*U
+    out.append(f'<rect x="{wx:.1f}" y="{wy:.1f}" width="{.42*U:.1f}" height="{.95*U:.1f}" rx="7" fill="#2c3036" stroke="{ring}" stroke-width="2"/>')
+    for i in range(1,8): out.append(f'<line x1="{wx+4:.1f}" x2="{wx+.42*U-4:.1f}" y1="{wy+i*.95*U/8:.1f}" y2="{wy+i*.95*U/8:.1f}" stroke="#4a5058" stroke-width="2"/>')
     out.append('</svg>'); return '\n'.join(out)
 OUT=__import__('pathlib').Path(__file__).resolve().parent.parent/'docs'/'img'
 OUT.mkdir(parents=True,exist_ok=True)
-for ly,t in (('base','Base layer · English top-left, Thai bottom, Thai with Shift top-right · yellow dot = added for Thai'),
+for ly,t in (('base','Base layer · English top-left, Thai bottom, Thai with Shift top-right · yellow dot = added or moved for Thai'),
              ('fn1','Fn1 (hold left thumb) · number row: digits in English, Thai letters in Thai · faded = falls through to base'),
              ('fn2','Fn2 (hold) · numpad sends keypad codes, so digits work in Thai too · device keys BT1-3 and 2.4G under Z X C V'),
-             ('mouse','Mouse (Auto Mouse Layer: turns on when the trackball moves) · clicks under your right fingers')):
+             ('mouse','Mouse (Auto Mouse Layer: turns on when the trackball moves) · clicks under your right fingers · left wheel scrolls')):
     open(OUT/f'orca-layer-{ly}.svg','w').write(svg(ly,t))
 print('ok')
