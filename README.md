@@ -4,7 +4,7 @@ Three layers for a 42-key wireless Corne on **nice!nano v2** controllers (3×6 p
 
 > **Interactive version:** [`docs/corne-en-th-keymap.html`](docs/corne-en-th-keymap.html) lets you switch layers, flip between English and Thai output, toggle Shift, and search for any character. GitHub shows HTML as code, so **download the file and open it in a browser**. The live page is also on Claude: [Corne EN TH keymap](https://claude.ai/artifact/Gk5u4c84dz9M1Bg77Rr5nW) (opens only for the owner's account).
 
-**Contents:** [Layers](#layers) · [Finding Thai characters](#finding-thai-characters) · [Keymap setup](#keymap-setup) · [Tap-hold settings](#tap-hold-settings) · [Firmware and devices](#firmware-and-devices) · [Computer settings](#computer-settings) · [nice!view screens](#niceview-screens) · [Build and flash](#build-and-flash) · [Files](#files) · [Older setups](#older-setups)
+**Contents:** [Layers](#layers) · [Finding Thai characters](#finding-thai-characters) · [Keymap setup](#keymap-setup) · [Tap-hold settings](#tap-hold-settings) · [Firmware and devices](#firmware-and-devices) · [Computer settings](#computer-settings) · [nice!view screens](#niceview-screens) · [Build and flash](#build-and-flash) · [Files](#files)
 
 ---
 
@@ -190,22 +190,6 @@ The firmware is **pinned to ZMK v0.3.0** in `config/west.yml` and `.github/workf
 | [`tools/make_art.py`](tools/make_art.py) | Makes a new right-screen picture |
 | [`docs/corne-en-th-keymap.html`](docs/corne-en-th-keymap.html) | Interactive version of this page |
 | [`docs/nice-view-minimal.md`](docs/nice-view-minimal.md) | Screen setup notes |
-
----
-
-## Older setups
-
-`CORNE-wireless-5-COLUMN+nice!view` and `CORNE-wireless-6-COLUMN` are the earlier setups. To archive them as tags and remove the branches, run this from a clone (keep the single quotes, because `!` breaks inside double quotes):
-
-```bash
-git fetch origin
-git tag -a 'archive/CORNE-wireless-5-COLUMN+nice!view' 'origin/CORNE-wireless-5-COLUMN+nice!view' -m 'Archived'
-git tag -a 'archive/CORNE-wireless-6-COLUMN' 'origin/CORNE-wireless-6-COLUMN' -m 'Archived'
-git push origin 'archive/CORNE-wireless-5-COLUMN+nice!view' 'archive/CORNE-wireless-6-COLUMN'
-git push origin --delete 'CORNE-wireless-5-COLUMN+nice!view' 'CORNE-wireless-6-COLUMN'
-```
-
-To bring one back as a branch: `git push origin 'archive/<name>:refs/heads/<name>'`
 
 ---
 
