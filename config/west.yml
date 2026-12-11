@@ -1,3 +1,4 @@
+# Pin ZMK to v0.3.0, the release the screen code is written for
 manifest:
   remotes:
     - name: zmkfirmware
@@ -5,7 +6,7 @@ manifest:
   projects:
     - name: zmk
       remote: zmkfirmware
-      revision: main
+      revision: v0.3.0
       import: app/west.yml
   self:
     path: config

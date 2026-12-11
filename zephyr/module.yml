@@ -1,0 +1,5 @@
+# Lets ZMK load the custom screen in boards/shields/nice_view_minimal
+name: zmk-config
+build:
+  settings:
+    board_root: .

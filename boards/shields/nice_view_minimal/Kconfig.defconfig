@@ -1,0 +1,81 @@
+# Based on ZMK's nice_view shield (MIT, The ZMK Contributors)
+# SPDX-License-Identifier: MIT
+
+if SHIELD_NICE_VIEW_MINIMAL
+
+config LV_Z_VDB_SIZE
+    default 100
+
+config LV_DPI_DEF
+    default 161
+
+config LV_Z_BITS_PER_PIXEL
+    default 1
+
+choice LV_COLOR_DEPTH
+    default LV_COLOR_DEPTH_1
+endchoice
+
+choice ZMK_DISPLAY_WORK_QUEUE
+    default ZMK_DISPLAY_WORK_QUEUE_DEDICATED
+endchoice
+
+choice ZMK_DISPLAY_STATUS_SCREEN
+    default ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+endchoice
+
+config LV_Z_MEM_POOL_SIZE
+    default 4096 if ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+
+config ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+    imply NICE_VIEW_MINIMAL_STATUS
+
+config NICE_VIEW_MINIMAL_STATUS
+    bool "nice-view-minimal status screen"
+    select LV_USE_IMG
+    select LV_USE_CANVAS
+    select LV_FONT_MONTSERRAT_14
+    select LV_FONT_MONTSERRAT_16
+    select LV_FONT_MONTSERRAT_18
+    select LV_FONT_UNSCII_8
+
+config NICE_VIEW_MINIMAL_INVERTED
+    bool "Light text on a dark screen"
+
+config NICE_VIEW_MINIMAL_PROFILE_COUNT
+    int "Bluetooth profile boxes to show (1-5)"
+    range 1 5
+    default 3
+
+config NICE_VIEW_MINIMAL_PROFILE_1_NAME
+    string "Name under profile 1 (up to 8 characters)"
+    default "WORK"
+
+config NICE_VIEW_MINIMAL_PROFILE_2_NAME
+    string "Name under profile 2"
+    default "HOME"
+
+config NICE_VIEW_MINIMAL_PROFILE_3_NAME
+    string "Name under profile 3"
+    default "TAB"
+
+config NICE_VIEW_MINIMAL_PROFILE_4_NAME
+    string "Name under profile 4"
+    default "BT4"
+
+config NICE_VIEW_MINIMAL_PROFILE_5_NAME
+    string "Name under profile 5"
+    default "BT5"
+
+config NICE_VIEW_MINIMAL_SHOW_WPM
+    bool "Show words per minute"
+    default y
+
+if !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
+
+config NICE_VIEW_MINIMAL_SHOW_WPM
+    select ZMK_WPM
+
+endif
+
+endif # SHIELD_NICE_VIEW_MINIMAL
