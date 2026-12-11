@@ -13,11 +13,16 @@ ZMK Config for KGZ for Experimental.
 
 The live version is on Claude: [Corne EN TH keymap](https://claude.ai/artifact/Gk5u4c84dz9M1Bg77Rr5nW). That link opens only for the owner's account.
 
-### Archived branches
+### Older setups
 
-The earlier setups are kept as tags:
+`CORNE-wireless-5-COLUMN+nice!view` and `CORNE-wireless-6-COLUMN` are the earlier setups. To archive them as tags and remove the branches, run this from a clone:
 
-- `archive/CORNE-wireless-5-COLUMN+nice!view`
-- `archive/CORNE-wireless-6-COLUMN`
+```bash
+git fetch origin
+git tag -a 'archive/CORNE-wireless-5-COLUMN+nice!view' 'origin/CORNE-wireless-5-COLUMN+nice!view' -m 'Archived'
+git tag -a 'archive/CORNE-wireless-6-COLUMN' 'origin/CORNE-wireless-6-COLUMN' -m 'Archived'
+git push origin 'archive/CORNE-wireless-5-COLUMN+nice!view' 'archive/CORNE-wireless-6-COLUMN'
+git push origin --delete 'CORNE-wireless-5-COLUMN+nice!view' 'CORNE-wireless-6-COLUMN'
+```
 
-To bring one back as a branch: `git push origin archive/<name>:refs/heads/<name>`
+To bring one back as a branch: `git push origin 'archive/<name>:refs/heads/<name>'`
