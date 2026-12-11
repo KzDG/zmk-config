@@ -6,3 +6,18 @@ ZMK Config for KGZ for Experimental.
 - `boards/shields/nice_view_minimal/`: custom nice!view screen. Left: Bluetooth profiles with names, L/R battery %, layer, modifiers, WPM. Right: battery, link, picture.
 - Pinned to ZMK v0.3.0 (`config/west.yml` and `.github/workflows/build.yml`).
 - Setup, flashing and the picture tool: see `docs/nice-view-minimal.md`.
+
+### Keymap reference page
+
+`docs/corne-en-th-keymap.html` is an interactive copy of the keymap. You can switch layers, flip between English and Thai output, search for a character, and read the screen layout, setup steps and every config file. Download it and open it in a browser. GitHub shows HTML files as code.
+
+The live version is on Claude: [Corne EN TH keymap](https://claude.ai/artifact/Gk5u4c84dz9M1Bg77Rr5nW). That link opens only for the owner's account.
+
+### Archived branches
+
+The earlier setups are kept as tags:
+
+- `archive/CORNE-wireless-5-COLUMN+nice!view`
+- `archive/CORNE-wireless-6-COLUMN`
+
+To bring one back as a branch: `git push origin archive/<name>:refs/heads/<name>`

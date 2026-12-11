@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corne EN TH keymap</title>
+<meta name="claude:search" content="An interactive keymap for a 42-key Corne split keyboard, set up for typing both English and Thai Kedmanee. Switch between base, number and numpad layers, flip the view between English and Thai output, toggle Shift, or search any character to see which key and layer types it. Includes a suggested nice!view screen layout, tap-hold settings, ready-to-copy ZMK v0.3.0 files for nice!nano with a custom minimal nice!view screen (keymap, build.yaml, conf, west.yml, screen code in C), firmware notes for ZMK, QMK, VIA and Vial, device switching, and Windows and macOS language setup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday reference, calm and exact
+   IDEA the printed keymap card for a hand-built Corne: the board itself, legends coloured by layer
+   PICTURE the 3x6+3 split board drawn large on a charcoal mat, live for layer, language and Shift
+   COLOUR white page, charcoal mat, cream caps; red Fn1, green Fn2, yellow for keys added for Thai
+   TYPE IBM Plex Sans Thai for both scripts
+   LAYOUT title, full-width mat with controls, board, finder; setup in two columns below; stacks under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#16181c,#eceae6);--mut:light-dark(#596069,#a6abb2);--line:light-dark(#e4e2dd,#2b2e34);--mat:light-dark(#23262b,#1b1d21);--cap:light-dark(#efece5,#3a3e45);--capink:light-dark(#16181c,#f1efe9);--red:light-dark(#c8321f,#ff7a68);--grn:light-dark(#0f7d43,#4fd68a);--yel:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+button{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:24px}
+.top h1{font-size:clamp(32px,4.6vw,48px);font-weight:700}
+.top p{max-width:66ch;color:var(--mut);margin:12px 0 0;font-size:17px}
+</style>
+<header class="band top"><div class="wrap">
+<h1>Corne keymap for English and Thai</h1>
+<p>Three layers for a 42-key wireless Corne on nice!nano controllers (3×6 plus 3 thumb keys a side), with Thai Kedmanee set in your OS. It follows the same plan as the Orca echo map: common Thai letters on the base layer, and Fn1 as a real number row. Tap a key, switch layers, or search for any character.</p>
+</div></header>
+
+<style>
+.desk{background:var(--mat);color:#eceae6}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:8px 14px;border-radius:22px;border:1px solid #4a4f57;background:transparent;color:#eceae6;cursor:pointer}
+.seg button:hover{border-color:#8b9099}
+.seg button:focus-visible,.key:focus-visible,.chip:focus-visible,#find:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.seg button[aria-pressed=true]{background:#eceae6;color:#16181c;border-color:#eceae6}
+#tabs button[data-ly=fn1][aria-pressed=true]{background:#ff7a68;border-color:#ff7a68}
+#tabs button[data-ly=fn2][aria-pressed=true]{background:#4fd68a;border-color:#4fd68a}
+#ldesc{color:#c4c8ce;margin:0 0 18px;max-width:80ch}
+.board{--u:clamp(30px,6.4vw,60px);display:flex;justify-content:center;gap:calc(var(--u)*1.3);padding:8px 0 4px}
+.half{position:relative;width:calc(var(--u)*6);height:calc(var(--u)*4.85);flex:none}
+.key{position:absolute;width:calc(var(--u)*.92);height:calc(var(--u)*.92);border-radius:calc(var(--u)*.16);border:0;background:var(--cap);color:var(--capink);box-shadow:inset 0 calc(var(--u)*-.07) 0 rgba(0,0,0,.22),0 2px 0 rgba(0,0,0,.35);display:grid;place-items:center;padding:2px;cursor:pointer;line-height:1.05;overflow:hidden;transition:transform .15s}
+.key .m{font-weight:500;font-size:max(13px,calc(var(--u)*.36));font-style:normal}
+.key.sm .m{font-size:13px;font-weight:500;word-break:break-word;text-align:center}
+.key .c{position:absolute;left:5px;bottom:3px;font-size:13px;font-style:normal;color:var(--mut);display:none}
+.roomy .key .c{display:block}
+.key .h{position:absolute;top:2px;left:0;right:0;text-align:center;font-size:13px;font-style:normal;font-weight:700;color:#6b5a00;line-height:1.1}
+.key.has-h{background:linear-gradient(to bottom,#ffe38a 0 30%,var(--cap) 30%)}
+.key.has-h .m{margin-top:28%}
+.ly-fn1 .key:not(.tr) .m{color:var(--red);font-weight:700}
+.ly-fn2 .key:not(.tr) .m{color:var(--grn);font-weight:700}
+.key.tr .m{opacity:.32}
+.ly-fn1 .key.held{background:#ff7a68;color:#16181c}
+.ly-fn2 .key.held{background:#4fd68a;color:#16181c}
+.key.held .m{opacity:1;font-weight:700}
+.key.new::after{content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--yel);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.key.hi{outline:3px solid var(--yel);outline-offset:2px;z-index:2;animation:pop .5s ease-out}
+@keyframes pop{0%{scale:1.18}100%{scale:1}}
+.keyl{display:flex;flex-wrap:wrap;gap:6px 18px;color:#c4c8ce;font-size:14px;margin:14px 0 0;justify-content:center}
+.keyl span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--d)}
+#det{background:#2e3238;border-radius:12px;padding:12px 16px;margin:18px auto 0;max-width:860px;color:#e3e1dc;min-height:48px}
+#det strong{color:#fff}
+#det ul{margin:6px 0 0;padding-left:18px}
+.finder{max-width:860px;margin:22px auto 0}
+.finder label{display:block;font-weight:700;margin-bottom:6px}
+#find{width:100%;font:inherit;font-size:18px;padding:10px 14px;border-radius:10px;border:1px solid #4a4f57;background:#121417;color:#eceae6;min-height:48px}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px 6px 6px;border-radius:10px;border:1px solid #4a4f57;background:#2e3238;color:#e3e1dc;cursor:pointer;text-align:left}
+.chip .ch{display:grid;place-items:center;min-width:36px;height:36px;border-radius:8px;background:var(--cap);color:var(--capink);font-size:20px;font-weight:500}
+.chip.miss{opacity:.6;cursor:default}
+@media(max-width:600px){.board{flex-direction:column;align-items:center;--u:min(54px,calc((100vw - 48px)/6.4))}}
+</style>
+<section class="band desk" aria-label="Interactive keymap"><div class="wrap">
+<div class="ctl">
+<div class="seg" id="tabs" role="group" aria-label="Layer">
+<button data-ly="base">Base</button>
+<button data-ly="fn1">Fn1 · number row, arrows</button>
+<button data-ly="fn2">Fn2 · numpad, F-keys, devices</button>
+</div>
+<div class="seg" id="langs" role="group" aria-label="OS language">
+<button data-lang="en">English</button>
+<button data-lang="th">ไทย</button>
+</div>
+<div class="seg"><button id="shift" aria-pressed="false">⇧ Shift</button></div>
+</div>
+<p id="ldesc"></p>
+<div class="board" id="board"><div class="half l" id="L"></div><div class="half r" id="R"></div></div>
+<div class="keyl"><span style="--d:#ff7a68">Fn1 layer</span><span style="--d:#4fd68a">Fn2 layer</span><span style="--d:#ffd23f">Added or moved for Thai</span><span style="--d:#ffe38a">Yellow top = hold action</span><span style="--d:#6b7079">Faded = falls through to base</span></div>
+<div id="det" aria-live="polite">Tap any key to see what it types on every layer.</div>
+<div class="finder">
+<label for="find">Where is this character?</label>
+<input id="find" value="ขอบคุณ ครับ" autocomplete="off" spellcheck="false" placeholder="Type Thai or English, e.g. ฃ ฅ ๙ @ [">
+<div id="chips"></div>
+</div>
+</div></section>
+
+<style>
+.setup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.setup h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
+.setup h3{font-size:19px;margin:22px 0 6px}
+.setup ol,.setup ul{padding-left:20px;margin:0}
+.setup li{margin:0 0 8px}
+kbd{font:inherit;font-size:14px;padding:1px 7px;border-radius:6px;background:light-dark(#efece5,#2c3037);border:1px solid var(--line);white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:10px;color:#16181c;margin-right:6px}
+.cmp{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px}
+.cmp th,.cmp td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th{font-weight:700}
+@media(max-width:760px){.setup{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--mut)}}
+</style>
+<section class="band"><div class="wrap setup">
+<div>
+<h2>Set up the keymap</h2>
+<h3><span class="tag" style="background:#e3e1dc">Layer 0</span>Base, shared by both languages</h3>
+<ol>
+<li>Alphas and the outer columns are the same as the Orca map: <kbd>Tab</kbd>, <kbd>Shift</kbd>, <kbd>[</kbd> (บ), <kbd>'</kbd> (ง), <kbd>;</kbd> (ว).</li>
+<li>Left home-row outer key: <b>tap</b> sends the EN⇄TH macro (<kbd>Win/⌘ + Space</kbd>), <b>hold</b> gives Ctrl.</li>
+<li>Right bottom outer key: <b>tap</b> <kbd>]</kbd> (ล), <b>hold</b> Right Shift.</li>
+<li>Thumbs, left: <kbd>Win/⌘</kbd> <kbd>Fn1</kbd> <kbd>Space</kbd>. Right: <kbd>⌫</kbd> <kbd>Fn2</kbd> and <kbd>Enter</kbd> (hold for Alt/⌥).</li>
+</ol>
+<h3><span class="tag" style="background:#ff7a68">Layer 1</span>Fn1, hold</h3>
+<ol>
+<li>Top row: <kbd>`</kbd> <kbd>1</kbd>–<kbd>5</kbd> | <kbd>6</kbd>–<kbd>0</kbd> <kbd>-</kbd>. This is a full keyboard's number row in its usual order. In Thai it gives _ ๅ / - ภ ถ | ุ ึ ค ต จ ข.</li>
+<li>Arrows on <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd>, then <kbd>\</kbd> (ฃ) and <kbd>=</kbd> (ช). Esc, Home, PgUp, PgDn, End on the left home row, and Delete at bottom right.</li>
+</ol>
+<h3><span class="tag" style="background:#4fd68a">Layer 2</span>Fn2, hold</h3>
+<ol>
+<li>Right hand: a numpad on keypad codes, so it types digits in Thai mode as well.</li>
+<li>Left hand: F1–F12, then <kbd>BT1</kbd>–<kbd>BT3</kbd>, volume and Play/Pause on the bottom row.</li>
+<li>Right outer column: <kbd>BT clr</kbd> clears the current Bluetooth profile, and <kbd>USB⇄BT</kbd> switches between cable and wireless output.</li>
+</ol>
+<h3>Tap-hold settings</h3>
+<ul>
+<li>Thai uses Shift mid-word (เธอ, โดย, ณ), so the <kbd>]</kbd>/Shift key must turn into Shift the moment you press another key. Use the <b>balanced</b> flavor in ZMK, or <b>Permissive Hold</b> in QMK, with a tapping term of about 200 ms.</li>
+<li>Don't use ZMK's <code>require-prior-idle-ms</code> on that key, because it would stop Shift from working in the middle of a word. It's fine on the Ctrl and Alt keys.</li>
+</ul>
+</div>
+<div>
+<h2>Firmware and devices</h2>
+<p style="color:var(--mut);margin:0 0 6px">Yours runs ZMK, since nice!nano is a wireless controller. The table is for anyone moving this map to a different Corne.</p>
+<table class="cmp stack">
+<thead><tr><th>Firmware</th><th>What works</th></tr></thead>
+<tbody>
+<tr><td>ZMK (nice!nano, yours)</td><td>Everything on this page. The EN⇄TH key is a hold-tap that taps <code>LG(SPACE)</code> and holds Ctrl, with no macro needed. The full keymap is below.</td></tr>
+<tr><td>Vial (wired)</td><td>Everything. Build EN⇄TH/Ctrl as a Tap Dance: tap sends the macro, hold sends Ctrl.</td></tr>
+<tr><td>VIA (wired)</td><td>Mod-tap only works with plain keys, not macros. Put <kbd>]</kbd>/Shift and Enter/Alt in as mod-taps. Make the left home outer key plain Ctrl, and put EN⇄TH on a Fn2 key.</td></tr>
+</tbody>
+</table>
+<h3>Two laptops and 2–4 devices</h3>
+<ul>
+<li>nice!nano gives you 5 Bluetooth profiles. Put the work laptop on BT1, the personal laptop on BT2, and a phone or tablet on BT3. Hold Fn2 and tap Z, X or C to switch.</li>
+<li>If the work laptop doesn't allow Bluetooth, plug the left half in with USB-C and press <kbd>USB⇄BT</kbd> (Fn2) to type over the cable. Or later, build a dongle from a third nice!nano: it plugs into the laptop over USB, and the keyboard connects to the dongle instead of the laptop's Bluetooth.</li>
+<li>Add Thai Kedmanee on each laptop. The keyboard only sends key codes, and each computer turns them into Thai.</li>
+</ul>
+<h3>Computer settings</h3>
+<ul>
+<li><b>Windows:</b> add Thai Kedmanee. In the input-language hot keys, move "Between input languages" off <kbd>Grave Accent</kbd> so <kbd>`</kbd> can type _ and %. Leave Num Lock on for the Fn2 numpad.</li>
+<li><b>macOS:</b> add the Thai input source. To use the same EN⇄TH key as on Windows, move Spotlight to <kbd>⌥ + Space</kbd> and set "Select the previous input source" to <kbd>⌘ + Space</kbd>.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li>Thai mode has no <kbd>@</kbd> <kbd>#</kbd> <kbd>$</kbd> <kbd>&amp;</kbd> <kbd>*</kbd> <kbd>=</kbd> <kbd>;</kbd> <kbd>:</kbd> <kbd>{</kbd> <kbd>}</kbd> <kbd>&lt;</kbd> <kbd>&gt;</kbd>. Switch to English for email addresses, URLs and code. ๏ ๚ ๛ aren't on Kedmanee at all.</li>
+<li>This map needs the 42-key Corne. On the 36-key version (3×5), ง บ ล and both Shift keys end up on layers.</li>
+<li>No trackball here. If your Corne has a pointing add-on, give its clicks to a fourth layer.</li>
+</ul>
+</div>
+</div></section>
+
+<style>
+.scr h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}
+.scr .lead{max-width:76ch;color:var(--mut);margin:0 0 20px}
+.scr-grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.scr-fig{background:var(--mat);border-radius:16px;padding:20px 16px 14px}
+.scr-fig svg{display:block;width:100%;height:auto}
+.scr-fig p{margin:10px 0 0;color:#c4c8ce;font-size:14px;text-align:center}
+.scr h3{font-size:19px;margin:0 0 6px}
+.scr h3+ul,.scr h3+p{margin-top:0}
+.scr ul{padding-left:20px;margin:0 0 20px}
+.scr li{margin:0 0 8px}
+.scr .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:8px 0 20px}
+.scr .opt{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.scr .opt b{display:block;margin-bottom:4px}
+.scr .opt span{color:var(--mut);font-size:15px}
+.scr .steps li{margin:0 0 10px}
+.scr .warn{border-left:4px solid var(--yel);padding:10px 14px;background:light-dark(#fff8dc,#2a2614);margin:0 0 20px}
+@media(max-width:760px){.scr-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band scr" id="screens"><div class="wrap">
+<h2>nice!view screens: a clean, minimal layout</h2>
+<p class="lead">The left half is the one your laptops connect to, so it's the only half that knows the Bluetooth profile, the layer and the modifier keys. It shows all the live status. The right half only knows its own battery and its link to the left, so its screen stays quiet.</p>
+<div class="scr-grid">
+<div class="scr-fig">
+<svg viewBox="0 0 330 330" role="img" aria-labelledby="scrT scrD">
+<title id="scrT">Suggested layout for both nice!view screens</title>
+<desc id="scrD">Left screen: Bluetooth profiles 1 to 3 with profile 1 active and named Work, left battery 87 percent, right battery 72 percent, layer Base, modifiers C S A G with Shift active, 62 wpm. Right screen: its own battery 72 percent, a linked status, and a Thai letter as the picture.</desc>
+<g transform="translate(20,6) scale(1.95)">
+<rect x="-3" y="-3" width="74" height="166" rx="4" fill="#111316"/>
+<rect x="0" y="0" width="68" height="160" fill="#DADAD3"/>
+<rect x="4" y="5" width="18" height="16" fill="#111"/>
+<text x="13" y="16.5" text-anchor="middle" font-size="10" font-weight="700" fill="#DADAD3" font-family="monospace">1</text>
+<rect x="25" y="5" width="18" height="16" fill="none" stroke="#111"/>
+<text x="34" y="16.5" text-anchor="middle" font-size="10" fill="#111" font-family="monospace">2</text>
+<rect x="46" y="5" width="18" height="16" fill="none" stroke="#111" stroke-dasharray="2 2"/>
+<text x="55" y="16.5" text-anchor="middle" font-size="10" fill="#111" font-family="monospace">3</text>
+<text x="34" y="33" text-anchor="middle" font-size="7" fill="#111" font-family="monospace">WORK</text>
+<line x1="4" y1="40" x2="64" y2="40" stroke="#111" stroke-width=".6"/>
+<text x="4" y="54" font-size="8" fill="#111" font-family="monospace">L</text>
+<text x="64" y="54" text-anchor="end" font-size="10" font-weight="700" fill="#111" font-family="monospace">87%</text>
+<rect x="4" y="58" width="60" height="3" fill="none" stroke="#111" stroke-width=".6"/><rect x="4" y="58" width="52" height="3" fill="#111"/>
+<text x="4" y="74" font-size="8" fill="#111" font-family="monospace">R</text>
+<text x="64" y="74" text-anchor="end" font-size="10" font-weight="700" fill="#111" font-family="monospace">72%</text>
+<rect x="4" y="78" width="60" height="3" fill="none" stroke="#111" stroke-width=".6"/><rect x="4" y="78" width="43" height="3" fill="#111"/>
+<line x1="4" y1="89" x2="64" y2="89" stroke="#111" stroke-width=".6"/>
+<rect x="4" y="95" width="60" height="22" fill="#111"/>
+<text x="34" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#DADAD3" font-family="monospace">BASE</text>
+<text x="10" y="134" text-anchor="middle" font-size="8" fill="#111" font-family="monospace">C</text>
+<rect x="22" y="126" width="12" height="11" fill="#111"/><text x="28" y="134" text-anchor="middle" font-size="8" fill="#DADAD3" font-family="monospace">S</text>
+<text x="46" y="134" text-anchor="middle" font-size="8" fill="#111" font-family="monospace">A</text>
+<text x="60" y="134" text-anchor="middle" font-size="8" fill="#111" font-family="monospace">G</text>
+<text x="64" y="153" text-anchor="end" font-size="7" fill="#111" font-family="monospace">62 wpm</text>
+</g>
+<g transform="translate(178,6) scale(1.95)">
+<rect x="-3" y="-3" width="74" height="166" rx="4" fill="#111316"/>
+<rect x="0" y="0" width="68" height="160" fill="#DADAD3"/>
+<text x="34" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#111" font-family="monospace">72%</text>
+<rect x="14" y="31" width="40" height="3" fill="none" stroke="#111" stroke-width=".6"/><rect x="14" y="31" width="29" height="3" fill="#111"/>
+<text x="34" y="48" text-anchor="middle" font-size="6.5" fill="#111" font-family="monospace">LINKED</text>
+<text x="34" y="122" text-anchor="middle" font-size="58" fill="#111" font-family="'IBM Plex Sans Thai',sans-serif">ก</text>
+</g>
+</svg>
+<p>Left (central) and right, shown at about twice their real 68 × 160 px size</p>
+</div>
+<div>
+<h3>What the left screen shows</h3>
+<ul>
+<li><b>Profiles 1 2 3:</b> a filled box is the active profile, an outline is paired, and a dashed outline is free. The name under the boxes (WORK, HOME, TAB) is fixed in firmware, so with two laptops on one desk you can see which one you're typing into.</li>
+<li><b>Battery L and R:</b> both halves as numbers with a thin bar. The settings that send the right half's level to the left are already in <code>corne.conf</code>.</li>
+<li><b>Layer:</b> shown as a filled block (BASE, FN1, FN2). The names come from <code>display-name</code> in the keymap.</li>
+<li><b>Modifiers C S A G:</b> they light up while held. This is how you confirm that a tap/hold key, like <kbd>]</kbd> for Shift, did what you meant.</li>
+<li><b>WPM:</b> optional and small, at the bottom.</li>
+</ul>
+<h3>What the right screen shows</h3>
+<ul><li>Its own battery, its link to the left half, and one 1-bit picture. A Thai letter is shown here, but any 68-pixel-wide image works.</li></ul>
+<div class="warn"><b>Don't show the current key or key position.</b> The screen would show every keystroke, passwords included, to anyone near your desk. Key positions leak the same thing. The modifier row gives you the useful feedback without that exposure.</div>
+<h3>Showing English or Thai on the screen</h3>
+<p>The keyboard can't tell which language your computer is in. Counting EN⇄TH key presses goes wrong as soon as you switch with the mouse or move to another laptop. Reading the real language needs a companion app running on each laptop, which a work laptop probably won't allow. The layer name is the dependable indicator.</p>
+</div>
+</div>
+
+<h3 style="margin-top:28px">Ways to customize, from least to most work</h3>
+<div class="opts">
+<div class="opt"><b>1. Stock screen</b><span>Plain <code>nice_view</code> in <code>build.yaml</code>: battery icons, profile and layer on the left, a picture on the right. No code to write.</span></div>
+<div class="opt"><b>2. A ready-made module</b><span><a href="https://github.com/m165437/nice-view-gem">nice-view-gem</a> has an animated picture and a typing-speed gauge. <a href="https://github.com/mctechnology17/zmk-nice-oled">zmk-nice-oled</a> (its <code>nice_epaper</code> version) adds a live modifiers widget.</span></div>
+<div class="opt"><b>3. Your own (this layout)</b><span>The <code>nice_view_minimal</code> shield in the files below. It follows the same approach as <a href="https://github.com/GPeye/nice-view-mod">nice-view-mod</a>: a copy of ZMK's stock screen with its widgets rewritten.</span></div>
+</div>
+
+<h3 id="screen-steps">Build this screen, step by step</h3>
+<p style="color:var(--mut);max-width:76ch;margin:0 0 12px">Everything goes into your existing zmk-config repo, so you don't need a second repo. Each file is in the ZMK config section below with a Copy button, and all of them are in <code>zmk-config-nice-view-minimal.zip</code>.</p>
+<ol class="steps">
+<li><b>Back up.</b> Make a branch in your zmk-config repo, so you can go back to the stock screen.</li>
+<li><b>Pin ZMK to v0.3.0.</b> The screen code is written for this release (LVGL 8.3). Update <code>config/west.yml</code> to <code>revision: v0.3.0</code>, and <code>.github/workflows/build.yml</code> to the matching workflow <code>@v0.3.0</code>. Firmware and workflow must be the same version.</li>
+<li><b>Add the screen code.</b> Copy <code>zephyr/module.yml</code> and the <code>boards/shields/nice_view_minimal/</code> folder into the repo. ZMK's build loads a repo that has <code>zephyr/module.yml</code> as a module, so it finds the new shield.</li>
+<li><b>Point the build at it.</b> In <code>build.yaml</code>, use board <code>nice_nano_v2</code> (v0.3.0's name) and shield <code>nice_view_minimal</code> in place of <code>nice_view</code>, on both halves.</li>
+<li><b>Set it up in <code>config/corne.conf</code>.</b> Turn on the custom screen, add your profile names (WORK, HOME, TAB, up to 8 characters), and keep battery fetching on so the right half's battery appears on the left screen. WPM and a light-on-dark mode are on/off switches.</li>
+<li><b>Optional: change the picture.</b> Run <code>tools/make_art.py</code> with a letter and a font, or with any image. It rewrites <code>widgets/art.c</code> at 68 × 92 px.</li>
+<li><b>Build and flash.</b> Push, open Actions, and download the firmware when the build finishes. Double-tap reset on each half and drag on <code>corne_left.uf2</code> and <code>corne_right.uf2</code>. If the halves stop seeing each other, flash <code>settings_reset</code> to both, then the left and right files again. You'll need to re-pair your laptops after a reset.</li>
+</ol>
+<div class="warn" style="margin-top:14px"><b>Compiles on GitHub Actions with ZMK v0.3.0.</b> Both halves build without errors or warnings from the screen code, using 43% of flash on the left and 33% on the right. It hasn't been tried on the keyboard yet, so check the screens after you flash.</div>
+<h3 style="margin-top:24px">Troubleshooting</h3>
+<ul>
+<li><b>Right battery shows <code>--</code>:</b> the right half reports its level shortly after it connects. If it never appears, check that <code>CONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING=y</code> is in <code>corne.conf</code>.</li>
+<li><b>Name shows <code>?</code></b> (for example <code>WORK ?</code>): that laptop is paired but not connected right now. <code>PAIRING</code> means the profile is free and waiting for a new device.</li>
+<li><b>Screen still looks stock:</b> <code>build.yaml</code> still says <code>nice_view</code>, or <code>zephyr/module.yml</code> is missing from the repo root.</li>
+</ul>
+</div></section>
+
+<style>
+.zmk h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}
+.zmk p{max-width:76ch;color:var(--mut);margin:0 0 10px}
+.zmk ul{max-width:76ch;color:var(--mut);margin:0 0 16px;padding-left:20px}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#23262b;color:#eceae6;padding:8px 8px 8px 16px;border-radius:12px 12px 0 0;flex-wrap:wrap}
+.codehead span{font:500 14px "IBM Plex Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.copy{min-height:44px;padding:8px 18px;border-radius:22px;border:0;background:#ffd23f;color:#16181c;font-weight:700;cursor:pointer}
+.copy:focus-visible{outline:3px solid #eceae6;outline-offset:2px}
+.zmk pre{margin:0;background:light-dark(#f4f2ee,#1a1c20);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:16px;overflow-x:auto;max-height:70vh}
+.shieldcode summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700}
+.zmk code{font:14px/1.5 "IBM Plex Mono",ui-monospace,monospace;white-space:pre;color:var(--ink)}
+</style>
+<section class="band zmk" id="zmk-config"><div class="wrap">
+<h2>ZMK config: Corne, nice!nano v2, nice!view</h2>
+<p>All the files for your zmk-config repo, pinned to ZMK v0.3.0 and building the minimal screen. Paths are relative to the repo root.</p>
+<ul>
+<li><b>Flash:</b> double-tap reset on a half so it mounts as <code>NICENANO</code>, then drag on <code>corne_left.uf2</code> or <code>corne_right.uf2</code>. Only the left half pairs with your computers.</li>
+<li><b>ZMK Studio:</b> lets you change keys in a browser later without rebuilding. Plug in the left half, hold Fn2 and press the left outer thumb key to unlock.</li>
+<li><b>Timing:</b> if <kbd>]</kbd> turns into Shift when you meant ล, raise <code>tapping-term-ms</code> in <code>mt_sft</code>. If Shift is slow to kick in, lower it.</li>
+</ul>
+<div class="codehead"><span>config/corne.keymap</span><button class="copy" data-t="z1">Copy</button></div>
+<pre><code id="z1">/*
+ * Corne 42-key (3x6 + 3 thumbs) on nice!nano v2 - English + Thai Kedmanee
+ * Layers: 0 Base, 1 Fn1 (number row, nav), 2 Fn2 (numpad, F-keys, devices)
+ * Thai comes from the OS: add Thai Kedmanee on every computer.
+ * EN/TH key sends GUI+Space (Win+Space on Windows, Cmd+Space on macOS).
+ */
+
+#include &lt;behaviors.dtsi&gt;
+#include &lt;dt-bindings/zmk/keys.h&gt;
+#include &lt;dt-bindings/zmk/bt.h&gt;
+#include &lt;dt-bindings/zmk/outputs.h&gt;
+// ZMK Studio: hold Fn2 + left outer thumb (&amp;studio_unlock) to let Studio edit the keymap live.
+
+#define BASE 0
+#define FN1  1
+#define FN2  2
+
+/ {
+    behaviors {
+        // Tap ] (Thai ล), hold Right Shift.
+        // &quot;balanced&quot; turns into Shift as soon as another key is pressed and
+        // released inside it, so Shift works mid-word in Thai (เธอ, โดย, ณ).
+        // Do NOT add require-prior-idle-ms here, or mid-word Shift breaks.
+        mt_sft: mod_tap_shift {
+            compatible = &quot;zmk,behavior-hold-tap&quot;;
+            #binding-cells = &lt;2&gt;;
+            flavor = &quot;balanced&quot;;
+            tapping-term-ms = &lt;200&gt;;
+            quick-tap-ms = &lt;150&gt;;
+            bindings = &lt;&amp;kp&gt;, &lt;&amp;kp&gt;;
+        };
+
+        // Tap EN/TH or Enter, hold Ctrl or Alt.
+        // require-prior-idle-ms: while you are typing fast, it always taps.
+        mt_mod: mod_tap_mod {
+            compatible = &quot;zmk,behavior-hold-tap&quot;;
+            #binding-cells = &lt;2&gt;;
+            flavor = &quot;balanced&quot;;
+            tapping-term-ms = &lt;220&gt;;
+            quick-tap-ms = &lt;150&gt;;
+            require-prior-idle-ms = &lt;150&gt;;
+            bindings = &lt;&amp;kp&gt;, &lt;&amp;kp&gt;;
+        };
+    };
+
+    keymap {
+        compatible = &quot;zmk,keymap&quot;;
+
+        base_layer {
+            display-name = &quot;Base&quot;;
+            bindings = &lt;
+&amp;kp TAB                  &amp;kp Q  &amp;kp W  &amp;kp E  &amp;kp R  &amp;kp T      &amp;kp Y  &amp;kp U  &amp;kp I      &amp;kp O    &amp;kp P     &amp;kp LBKT
+&amp;mt_mod LCTRL LG(SPACE)  &amp;kp A  &amp;kp S  &amp;kp D  &amp;kp F  &amp;kp G      &amp;kp H  &amp;kp J  &amp;kp K      &amp;kp L    &amp;kp SEMI  &amp;kp SQT
+&amp;kp LSHFT                &amp;kp Z  &amp;kp X  &amp;kp C  &amp;kp V  &amp;kp B      &amp;kp N  &amp;kp M  &amp;kp COMMA  &amp;kp DOT  &amp;kp FSLH  &amp;mt_sft RSHFT RBKT
+                          &amp;kp LGUI  &amp;mo FN1  &amp;kp SPACE          &amp;kp BSPC  &amp;mo FN2  &amp;mt_mod LALT RET
+            &gt;;
+        };
+
+        fn1_layer {
+            display-name = &quot;Fn1&quot;;
+            bindings = &lt;
+&amp;kp GRAVE  &amp;kp N1    &amp;kp N2     &amp;kp N3     &amp;kp N4   &amp;kp N5      &amp;kp N6    &amp;kp N7    &amp;kp N8  &amp;kp N9     &amp;kp N0    &amp;kp MINUS
+&amp;kp ESC    &amp;kp HOME  &amp;kp PG_UP  &amp;kp PG_DN  &amp;kp END  &amp;trans      &amp;kp LEFT  &amp;kp DOWN  &amp;kp UP  &amp;kp RIGHT  &amp;kp BSLH  &amp;kp EQUAL
+&amp;trans     &amp;trans    &amp;trans     &amp;trans     &amp;trans   &amp;trans      &amp;trans    &amp;trans    &amp;trans  &amp;trans     &amp;trans    &amp;kp DEL
+                          &amp;trans  &amp;trans  &amp;trans                &amp;trans  &amp;trans  &amp;trans
+            &gt;;
+        };
+
+        fn2_layer {
+            display-name = &quot;Fn2&quot;;
+            bindings = &lt;
+&amp;kp F1        &amp;kp F2        &amp;kp F3        &amp;kp F4        &amp;kp F5        &amp;kp F6      &amp;kp KP_SLASH     &amp;kp KP_N7  &amp;kp KP_N8  &amp;kp KP_N9  &amp;kp KP_MINUS  &amp;bt BT_CLR
+&amp;kp F7        &amp;kp F8        &amp;kp F9        &amp;kp F10       &amp;kp F11       &amp;kp F12     &amp;kp KP_MULTIPLY  &amp;kp KP_N4  &amp;kp KP_N5  &amp;kp KP_N6  &amp;kp KP_PLUS   &amp;out OUT_TOG
+&amp;bt BT_SEL 0  &amp;bt BT_SEL 1  &amp;bt BT_SEL 2  &amp;kp C_VOL_DN  &amp;kp C_VOL_UP  &amp;kp C_PP    &amp;kp KP_N0        &amp;kp KP_N1  &amp;kp KP_N2  &amp;kp KP_N3  &amp;kp KP_DOT    &amp;kp KP_ENTER
+                   &amp;studio_unlock  &amp;trans  &amp;trans                &amp;trans  &amp;trans  &amp;trans
+            &gt;;
+        };
+    };
+};
+</code></pre>
+<div style="height:18px"></div>
+<div class="codehead"><span>build.yaml</span><button class="copy" data-t="z2">Copy</button></div>
+<pre><code id="z2"># Corne on nice!nano v2, nice!view on both halves with the minimal screen
+# ZMK v0.3.0 names the board nice_nano_v2.
+---
+include:
+  # Left half = central: connects to your computers, shows the full status
+  - board: nice_nano_v2
+    shield: corne_left nice_view_adapter nice_view_minimal
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y
+    artifact-name: corne_left
+  # Right half: battery, link and picture
+  - board: nice_nano_v2
+    shield: corne_right nice_view_adapter nice_view_minimal
+    artifact-name: corne_right
+  # Flash to both halves only when pairing between halves breaks
+  - board: nice_nano_v2
+    shield: settings_reset
+</code></pre>
+<div style="height:18px"></div>
+<div class="codehead"><span>config/corne.conf</span><button class="copy" data-t="z3">Copy</button></div>
+<pre><code id="z3"># config/corne.conf - applies to both halves
+
+# ---- Power ----
+# Sleep after 30 min idle; any key wakes it.
+CONFIG_ZMK_SLEEP=y
+CONFIG_ZMK_IDLE_SLEEP_TIMEOUT=1800000
+
+# ---- Right-half battery on the left screen (and on your computer) ----
+CONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING=y
+CONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_PROXY=y
+
+# ---- nice!view minimal screen ----
+CONFIG_ZMK_DISPLAY=y
+CONFIG_ZMK_DISPLAY_STATUS_SCREEN_CUSTOM=y
+CONFIG_NICE_VIEW_MINIMAL_STATUS=y
+
+# Names under the Bluetooth boxes (up to 8 characters each)
+CONFIG_NICE_VIEW_MINIMAL_PROFILE_COUNT=3
+CONFIG_NICE_VIEW_MINIMAL_PROFILE_1_NAME=&quot;WORK&quot;
+CONFIG_NICE_VIEW_MINIMAL_PROFILE_2_NAME=&quot;HOME&quot;
+CONFIG_NICE_VIEW_MINIMAL_PROFILE_3_NAME=&quot;TAB&quot;
+
+# Words per minute at the bottom of the left screen (set n to hide)
+CONFIG_NICE_VIEW_MINIMAL_SHOW_WPM=y
+
+# Light text on a dark screen instead (optional)
+# CONFIG_NICE_VIEW_MINIMAL_INVERTED=y
+
+# Optional: stronger Bluetooth signal if a laptop sits far away (uses more battery)
+# CONFIG_BT_CTLR_TX_PWR_PLUS_8=y
+</code></pre>
+<div style="height:18px"></div>
+<div class="codehead"><span>config/west.yml</span><button class="copy" data-t="z4">Copy</button></div>
+<pre><code id="z4"># Pin ZMK to v0.3.0, the release the screen code is written for
+manifest:
+  remotes:
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
+  projects:
+    - name: zmk
+      remote: zmkfirmware
+      revision: v0.3.0
+      import: app/west.yml
+  self:
+    path: config
+</code></pre>
+<div style="height:18px"></div>
+<div class="codehead"><span>.github/workflows/build.yml</span><button class="copy" data-t="z5">Copy</button></div>
+<pre><code id="z5"># Pinned to the same ZMK release as config/west.yml
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  build:
+    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3.0
+</code></pre>
+<div style="height:18px"></div>
+<div class="codehead"><span>zephyr/module.yml</span><button class="copy" data-t="z6">Copy</button></div>
+<pre><code id="z6"># Lets ZMK load the custom screen in boards/shields/nice_view_minimal
+name: zmk-config
+build:
+  settings:
+    board_root: .
+</code></pre>
+<div style="height:18px"></div>
+<details class="shieldcode"><summary>Screen code: <code>boards/shields/nice_view_minimal/</code> (14 files) and <code>tools/make_art.py</code></summary>
+<div style="height:12px"></div>
+<div class="codehead"><span>boards/shields/nice_view_minimal/Kconfig.shield</span><button class="copy" data-t="z7">Copy</button></div>
+<pre><code id="z7"># nice-view-minimal: a clean status screen for nice!view
+# SPDX-License-Identifier: MIT
+
+config SHIELD_NICE_VIEW_MINIMAL
+    def_bool $(shields_list_contains,nice_view_minimal)
+</code></pre>
+<div style="height:18px"></div>
+<div class="codehead"><span>boards/shields/nice_view_minimal/Kconfig.defconfig</span><button class="copy" data-t="z8">Copy</button></div>
+<pre><code id="z8"># Based on ZMK&#x27;s nice_view shield (MIT, The ZMK Contributors)
+# SPDX-License-Identifier: MIT
+
+if SHIELD_NICE_VIEW_MINIMAL
+
+config LV_Z_VDB_SIZE
+    default 100
+
+config LV_DPI_DEF
+    default 161
+
+config LV_Z_BITS_PER_PIXEL
+    default 1
+
+choice LV_COLOR_DEPTH
+    default LV_COLOR_DEPTH_1
+endchoice
+
+choice ZMK_DISPLAY_WORK_QUEUE
+    default ZMK_DISPLAY_WORK_QUEUE_DEDICATED
+endchoice
+
+choice ZMK_DISPLAY_STATUS_SCREEN
+    default ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+endchoice
+
+config LV_Z_MEM_POOL_SIZE
+    default 4096 if ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+
+config ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+    imply NICE_VIEW_MINIMAL_STATUS
+
+config NICE_VIEW_MINIMAL_STATUS
+    bool &quot;nice-view-minimal status screen&quot;
+    select LV_USE_IMG
+    select LV_USE_CANVAS
+    select LV_FONT_MONTSERRAT_14
+    select LV_FONT_MONTSERRAT_16
+    select LV_FONT_MONTSERRAT_18
+    select LV_FONT_UNSCII_8
+
+config NICE_VIEW_MINIMAL_INVERTED
+    bool &quot;Light text on a dark screen&quot;
+
+config NICE_VIEW_MINIMAL_PROFILE_COUNT
+    int &quot;Bluetooth profile boxes to show (1-5)&quot;
+    range 1 5
+    default 3
+
+config NICE_VIEW_MINIMAL_PROFILE_1_NAME
+    string &quot;Name under profile 1 (up to 8 characters)&quot;
+    default &quot;WORK&quot;
+
+config NICE_VIEW_MINIMAL_PROFILE_2_NAME
+    string &quot;Name under profile 2&quot;
+    default &quot;HOME&quot;
+
+config NICE_VIEW_MINIMAL_PROFILE_3_NAME
+    string &quot;Name under profile 3&quot;
+    default &quot;TAB&quot;
+
+config NICE_VIEW_MINIMAL_PROFILE_4_NAME
+    string &quot;Name under profile 4&quot;
+    default &quot;BT4&quot;
+
+config NICE_VIEW_MINIMAL_PROFILE_5_NAME
+    string &quot;Name under profile 5&quot;
+    default &quot;BT5&quot;
+
+config NICE_VIEW_MINIMAL_SHOW_WPM
+    bool &quot;Show words per minute&quot;
+    default y
+
+if !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
+
+config NICE_VIEW_MINIMAL_SHOW_WPM
+    select ZMK_WPM
+
+endif
+
+endif # SHIELD_NICE_VIEW_MINIMAL
+</code></pre>
+<div style="height:18px"></div>
+<div class="codehead"><span>boards/shields/nice_view_minimal/CMakeLists.txt</span><button class="copy" data-t="z9">Copy</button></div>
+<pre><code id="z9">if(CONFIG_ZMK_DISPLAY AND CONFIG_NICE_VIEW_MINIMAL_STATUS)
+  zephyr_library_include_directories(${CMAKE_SOURCE_DIR}/include)
+  zephyr_library_sources(custom_status_screen.c)
+  zephyr_library_sources(widgets/util.c)
+
+  if(NOT CONFIG_ZMK_SPLIT OR CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
+    zephyr_library_sources(widgets/status.c)
+  else()
+    zephyr_library_sources(widgets/art.c)
+    zephyr_library_sources(widgets/peripheral_status.c)
+  endif()
+endif()
+</code></pre>
+<div style="height:18px"></div>
+<div class="codehead"><span>boards/shields/nice_view_minimal/nice_view_minimal.conf</span><button class="copy" data-t="z10">Copy</button></div>
+<pre><code id="z10"># Enable the nice!view
+CONFIG_ZMK_DISPLAY=y
+# Keep the screen on when idle (it draws almost no power)
+CONFIG_ZMK_DISPLAY_BLANK_ON_IDLE=n
+</code></pre>
+<div style="height:18px"></div>
+<div class="codehead"><span>boards/shields/nice_view_minimal/nice_view_minimal.overlay</span><button class="copy" data-t="z11">Copy</button></div>
+<pre><code id="z11">/*
+ * Same panel definition as ZMK&#x27;s nice_view shield.
+ * SPDX-License-Identifier: MIT
+ */
+
+&amp;nice_view_spi {
+    status = &quot;okay&quot;;
+    nice_view: ls0xx@0 {
+        compatible = &quot;sharp,ls0xx&quot;;
+        spi-max-frequency = &lt;1000000&gt;;
+        reg = &lt;0&gt;;
+        width = &lt;160&gt;;
+        height = &lt;68&gt;;
+    };
+};
+
+/ {
+    chosen {
+        zephyr,display = &amp;nice_view;
+    };
+};
+</code></pre>
+<div style="height:18px"></div>
+<div class="codehead"><span>boards/shields/nice_view_minimal/nice_view_minimal.zmk.yml</span><button class="copy" data-t="z12">Copy</button></div>
+<pre><code id="z12">file_format: &quot;1&quot;
+id: nice_view_minimal
+name: nice!view minimal
+type: shield
+url: https://nicekeyboards.com/nice-view
+requires: [nice_view_header]
+features:
+  - display
+</code></pre>
+<div style="height:18px"></div>
+<div class="codehead"><span>boards/shields/nice_view_minimal/custom_status_screen.c</span><button class="copy" data-t="z13">Copy</button></div>
+<pre><code id="z13">/*
+ * nice-view-minimal - based on ZMK&#x27;s nice_view shield
+ * SPDX-License-Identifier: MIT
+ */
+
+#include &lt;zephyr/kernel.h&gt;
+#include &lt;zephyr/logging/log.h&gt;
+LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
+
+#if !IS_ENABLED(CONFIG_ZMK_SPLIT) || IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
+#include &quot;widgets/status.h&quot;
+#else
+#include &quot;widgets/peripheral_status.h&quot;
+#endif
+
+static struct zmk_widget_status status_widget;
+
+lv_obj_t *zmk_display_status_screen() {
+    lv_obj_t *screen = lv_obj_create(NULL);
+    zmk_widget_status_init(&amp;status_widget, screen);
+    lv_obj_align(zmk_widget_status_obj(&amp;status_widget), LV_ALIGN_TOP_LEFT, 0, 0);
+    return screen;
+}
+</code></pre>
+<div style="height:18px"></div>
+<div class="codehead"><span>boards/shields/nice_view_minimal/widgets/util.h</span><button class="copy" data-t="z14">Copy</button></div>
+<pre><code id="z14">/*
+ * nice-view-minimal - drawing helpers
+ * Based on ZMK&#x27;s nice_view shield (MIT, The ZMK Contributors)
+ * SPDX-License-Identifier: MIT
+ */
+
+#pragma once
+
+#include &lt;lvgl.h&gt;
+#include &lt;zmk/endpoints.h&gt;
+
+/* The panel is 160x68 landscape. We draw in portrait 68x68 blocks and rotate. */
+#define NVM_CANVAS_SIZE 68
+
+#define NVM_BG (IS_ENABLED(CONFIG_NICE_VIEW_MINIMAL_INVERTED) ? lv_color_black() : lv_color_white())
+#define NVM_FG (IS_ENABLED(CONFIG_NICE_VIEW_MINIMAL_INVERTED) ? lv_color_white() : lv_color_black())
+
+void nvm_rotate_canvas(lv_obj_t *canvas, lv_color_t cbuf[]);
+void nvm_fill(lv_obj_t *canvas, int x, int y, int w, int h, lv_color_t color);
+void nvm_box(lv_obj_t *canvas, int x, int y, int w, int h);
+void nvm_dashed_box(lv_obj_t *canvas, int x, int y, int w, int h);
+void nvm_hline(lv_obj_t *canvas, int x, int y, int w);
+void nvm_bar(lv_obj_t *canvas, int x, int y, int w, int h, uint8_t percent);
+void nvm_text(lv_obj_t *canvas, int x, int y, int w, const lv_font_t *font,
+              lv_text_align_t align, lv_color_t color, const char *text);
+</code></pre>
+<div style="height:18px"></div>
+<div class="codehead"><span>boards/shields/nice_view_minimal/widgets/util.c</span><button class="copy" data-t="z15">Copy</button></div>
+<pre><code id="z15">/*
+ * nice-view-minimal - drawing helpers
+ * Based on ZMK&#x27;s nice_view shield (MIT, The ZMK Contributors)
+ * SPDX-License-Identifier: MIT
+ */
+
+#include &lt;string.h&gt;
+#include &lt;zephyr/kernel.h&gt;
+#include &quot;util.h&quot;
+
+void nvm_rotate_canvas(lv_obj_t *canvas, lv_color_t cbuf[]) {
+    static lv_color_t cbuf_tmp[NVM_CANVAS_SIZE * NVM_CANVAS_SIZE];
+    memcpy(cbuf_tmp, cbuf, sizeof(cbuf_tmp));
+    lv_img_dsc_t img;
+    img.data = (void *)cbuf_tmp;
+    img.header.cf = LV_IMG_CF_TRUE_COLOR;
+    img.header.w = NVM_CANVAS_SIZE;
+    img.header.h = NVM_CANVAS_SIZE;
+
+    lv_canvas_fill_bg(canvas, NVM_BG, LV_OPA_COVER);
+    lv_canvas_transform(canvas, &amp;img, 900, LV_IMG_ZOOM_NONE, -1, 0, NVM_CANVAS_SIZE / 2,
+                        NVM_CANVAS_SIZE / 2, true);
+}
+
+void nvm_fill(lv_obj_t *canvas, int x, int y, int w, int h, lv_color_t color) {
+    if (w &lt;= 0 || h &lt;= 0) {
+        return;
+    }
+    lv_draw_rect_dsc_t dsc;
+    lv_draw_rect_dsc_init(&amp;dsc);
+    dsc.bg_color = color;
+    lv_canvas_draw_rect(canvas, x, y, w, h, &amp;dsc);
+}
+
+void nvm_box(lv_obj_t *canvas, int x, int y, int w, int h) {
+    nvm_fill(canvas, x, y, w, h, NVM_FG);
+    nvm_fill(canvas, x + 1, y + 1, w - 2, h - 2, NVM_BG);
+}
+
+void nvm_dashed_box(lv_obj_t *canvas, int x, int y, int w, int h) {
+    for (int i = 0; i &lt; w; i += 4) {
+        int len = MIN(2, w - i);
+        nvm_fill(canvas, x + i, y, len, 1, NVM_FG);
+        nvm_fill(canvas, x + i, y + h - 1, len, 1, NVM_FG);
+    }
+    for (int i = 0; i &lt; h; i += 4) {
+        int len = MIN(2, h - i);
+        nvm_fill(canvas, x, y + i, 1, len, NVM_FG);
+        nvm_fill(canvas, x + w - 1, y + i, 1, len, NVM_FG);
+    }
+}
+
+void nvm_hline(lv_obj_t *canvas, int x, int y, int w) { nvm_fill(canvas, x, y, w, 1, NVM_FG); }
+
+void nvm_bar(lv_obj_t *canvas, int x, int y, int w, int h, uint8_t percent) {
+    nvm_box(canvas, x, y, w, h);
+    int inner = (w - 2) * MIN(percent, 100) / 100;
+    nvm_fill(canvas, x + 1, y + 1, inner, h - 2, NVM_FG);
+}
+
+void nvm_text(lv_obj_t *canvas, int x, int y, int w, const lv_font_t *font,
+              lv_text_align_t align, lv_color_t color, const char *text) {
+    lv_draw_label_dsc_t dsc;
+    lv_draw_label_dsc_init(&amp;dsc);
+    dsc.color = color;
+    dsc.font = font;
+    dsc.align = align;
+    lv_canvas_draw_text(canvas, x, y, w, &amp;dsc, text);
+}
+</code></pre>
+<div style="height:18px"></div>
+<div class="codehead"><span>boards/shields/nice_view_minimal/widgets/status.h</span><button class="copy" data-t="z16">Copy</button></div>
+<pre><code id="z16">/*
+ * nice-view-minimal - left (central) screen
+ * SPDX-License-Identifier: MIT
+ */
+
+#pragma once
+
+#include &lt;lvgl.h&gt;
+#include &lt;zephyr/kernel.h&gt;
+#include &quot;util.h&quot;
+
+#define NVM_MAX_PROFILES 5
+
+struct nvm_central_state {
+    uint8_t battery;
+    bool charging;
+    uint8_t peripheral_battery;
+    bool peripheral_battery_valid;
+    struct zmk_endpoint_instance selected_endpoint;
+    int active_profile_index;
+    bool active_profile_connected;
+    bool active_profile_bonded;
+    bool profiles_bonded[NVM_MAX_PROFILES];
+    uint8_t layer_index;
+    const char *layer_label;
+    uint8_t mods;
+    uint8_t wpm;
+};
+
+struct zmk_widget_status {
+    sys_snode_t node;
+    lv_obj_t *obj;
+    lv_color_t cbuf[NVM_CANVAS_SIZE * NVM_CANVAS_SIZE];
+    lv_color_t cbuf2[NVM_CANVAS_SIZE * NVM_CANVAS_SIZE];
+    lv_color_t cbuf3[NVM_CANVAS_SIZE * NVM_CANVAS_SIZE];
+    struct nvm_central_state state;
+};
+
+int zmk_widget_status_init(struct zmk_widget_status *widget, lv_obj_t *parent);
+lv_obj_t *zmk_widget_status_obj(struct zmk_widget_status *widget);
+</code></pre>
+<div style="height:18px"></div>
+<div class="codehead"><span>boards/shields/nice_view_minimal/widgets/status.c</span><button class="copy" data-t="z17">Copy</button></div>
+<pre><code id="z17">/*
+ * nice-view-minimal - left (central) screen
+ *
+ * Portrait layout, 68 x 160 px, drawn as three 68x68 blocks:
+ *   top    (y 0-67)   : Bluetooth profile boxes, profile name, left battery
+ *   middle (y 68-135) : right battery, layer name
+ *   bottom (y 136-159): modifiers C S A G, words per minute
+ *
+ * Based on ZMK&#x27;s nice_view shield (MIT, The ZMK Contributors)
+ * SPDX-License-Identifier: MIT
+ */
+
+#include &lt;ctype.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;zephyr/kernel.h&gt;
+
+#include &lt;zephyr/logging/log.h&gt;
+LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
+
+#include &lt;zmk/battery.h&gt;
+#include &lt;zmk/display.h&gt;
+#include &lt;zmk/event_manager.h&gt;
+#include &lt;zmk/events/battery_state_changed.h&gt;
+#include &lt;zmk/events/ble_active_profile_changed.h&gt;
+#include &lt;zmk/events/endpoint_changed.h&gt;
+#include &lt;zmk/events/keycode_state_changed.h&gt;
+#include &lt;zmk/events/layer_state_changed.h&gt;
+#include &lt;zmk/events/usb_conn_state_changed.h&gt;
+#include &lt;zmk/keys.h&gt;
+#include &lt;zmk/usb.h&gt;
+#include &lt;zmk/ble.h&gt;
+#include &lt;zmk/endpoints.h&gt;
+#include &lt;zmk/keymap.h&gt;
+
+#if IS_ENABLED(CONFIG_NICE_VIEW_MINIMAL_SHOW_WPM)
+#include &lt;zmk/events/wpm_state_changed.h&gt;
+#include &lt;zmk/wpm.h&gt;
+#endif
+
+#if IS_ENABLED(CONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING)
+#include &lt;zmk/split/central.h&gt;
+#endif
+
+#include &quot;status.h&quot;
+
+static sys_slist_t widgets = SYS_SLIST_STATIC_INIT(&amp;widgets);
+
+static const char *profile_names[NVM_MAX_PROFILES] = {
+    CONFIG_NICE_VIEW_MINIMAL_PROFILE_1_NAME, CONFIG_NICE_VIEW_MINIMAL_PROFILE_2_NAME,
+    CONFIG_NICE_VIEW_MINIMAL_PROFILE_3_NAME, CONFIG_NICE_VIEW_MINIMAL_PROFILE_4_NAME,
+    CONFIG_NICE_VIEW_MINIMAL_PROFILE_5_NAME,
+};
+
+/* ---------- drawing ---------- */
+
+static void draw_battery_row(lv_obj_t *canvas, int y, const char *label, uint8_t level,
+                             bool valid, bool charging) {
+    char text[8];
+    char name[4];
+
+    snprintf(name, sizeof(name), &quot;%s%s&quot;, label, charging ? &quot;+&quot; : &quot;&quot;);
+    nvm_text(canvas, 4, y + 4, 24, &amp;lv_font_unscii_8, LV_TEXT_ALIGN_LEFT, NVM_FG, name);
+
+    if (valid) {
+        snprintf(text, sizeof(text), &quot;%u%%&quot;, level);
+    } else {
+        strcpy(text, &quot;--&quot;);
+    }
+    nvm_text(canvas, 4, y, 60, &amp;lv_font_montserrat_14, LV_TEXT_ALIGN_RIGHT, NVM_FG, text);
+    nvm_bar(canvas, 4, y + 18, 60, 4, valid ? level : 0);
+}
+
+static void draw_top(lv_obj_t *widget, lv_color_t cbuf[], const struct nvm_central_state *state) {
+    lv_obj_t *canvas = lv_obj_get_child(widget, 0);
+    nvm_fill(canvas, 0, 0, NVM_CANVAS_SIZE, NVM_CANVAS_SIZE, NVM_BG);
+
+    /* Profile boxes */
+    const int count = CONFIG_NICE_VIEW_MINIMAL_PROFILE_COUNT;
+    const int gap = 3;
+    const int box_w = (60 - (count - 1) * gap) / count;
+    const bool usb = state-&gt;selected_endpoint.transport == ZMK_TRANSPORT_USB;
+    const lv_font_t *digit_font = count &gt; 3 ? &amp;lv_font_unscii_8 : &amp;lv_font_montserrat_14;
+    const int digit_y = count &gt; 3 ? 8 : 4;
+
+    for (int i = 0; i &lt; count; i++) {
+        int x = 4 + i * (box_w + gap);
+        bool active = !usb &amp;&amp; i == state-&gt;active_profile_index;
+        char digit[2] = {(char)(&#x27;1&#x27; + i), &#x27;\0&#x27;};
+
+        if (active) {
+            nvm_fill(canvas, x, 3, box_w, 18, NVM_FG);
+        } else if (state-&gt;profiles_bonded[i]) {
+            nvm_box(canvas, x, 3, box_w, 18);
+        } else {
+            nvm_dashed_box(canvas, x, 3, box_w, 18);
+        }
+        nvm_text(canvas, x, digit_y, box_w, digit_font, LV_TEXT_ALIGN_CENTER,
+                 active ? NVM_BG : NVM_FG, digit);
+    }
+
+    /* Name of the active device, or what the link is doing */
+    char name[12];
+    if (usb) {
+        strcpy(name, &quot;USB&quot;);
+    } else if (!state-&gt;active_profile_bonded) {
+        strcpy(name, &quot;PAIRING&quot;);
+    } else {
+        int idx = CLAMP(state-&gt;active_profile_index, 0, NVM_MAX_PROFILES - 1);
+        snprintf(name, sizeof(name), &quot;%.8s%s&quot;, profile_names[idx],
+                 state-&gt;active_profile_connected ? &quot;&quot; : &quot; ?&quot;);
+    }
+    nvm_text(canvas, 0, 26, NVM_CANVAS_SIZE, &amp;lv_font_unscii_8, LV_TEXT_ALIGN_CENTER, NVM_FG,
+             name);
+
+    nvm_hline(canvas, 4, 38, 60);
+
+    /* Left half battery */
+    draw_battery_row(canvas, 42, &quot;L&quot;, state-&gt;battery, true, state-&gt;charging);
+
+    nvm_rotate_canvas(canvas, cbuf);
+}
+
+static void draw_middle(lv_obj_t *widget, lv_color_t cbuf[],
+                        const struct nvm_central_state *state) {
+    lv_obj_t *canvas = lv_obj_get_child(widget, 1);
+    nvm_fill(canvas, 0, 0, NVM_CANVAS_SIZE, NVM_CANVAS_SIZE, NVM_BG);
+
+    /* Right half battery (reported over the split link) */
+    draw_battery_row(canvas, 2, &quot;R&quot;, state-&gt;peripheral_battery, state-&gt;peripheral_battery_valid,
+                     false);
+
+    nvm_hline(canvas, 4, 29, 60);
+
+    /* Layer name in a filled block */
+    char label[11];
+    if (state-&gt;layer_label == NULL || state-&gt;layer_label[0] == &#x27;\0&#x27;) {
+        snprintf(label, sizeof(label), &quot;LAYER %u&quot;, state-&gt;layer_index);
+    } else {
+        int i = 0;
+        for (; i &lt; (int)sizeof(label) - 1 &amp;&amp; state-&gt;layer_label[i] != &#x27;\0&#x27;; i++) {
+            label[i] = (char)toupper((unsigned char)state-&gt;layer_label[i]);
+        }
+        label[i] = &#x27;\0&#x27;;
+    }
+    nvm_fill(canvas, 4, 35, 60, 24, NVM_FG);
+    nvm_text(canvas, 4, 38, 60, &amp;lv_font_montserrat_16, LV_TEXT_ALIGN_CENTER, NVM_BG, label);
+
+    nvm_rotate_canvas(canvas, cbuf);
+}
+
+static void draw_bottom(lv_obj_t *widget, lv_color_t cbuf[],
+                        const struct nvm_central_state *state) {
+    lv_obj_t *canvas = lv_obj_get_child(widget, 2);
+    nvm_fill(canvas, 0, 0, NVM_CANVAS_SIZE, NVM_CANVAS_SIZE, NVM_BG);
+
+    /* Modifiers: Ctrl, Shift, Alt, GUI (left or right) */
+    static const char letters[4] = {&#x27;C&#x27;, &#x27;S&#x27;, &#x27;A&#x27;, &#x27;G&#x27;};
+    for (int i = 0; i &lt; 4; i++) {
+        uint8_t mask = (uint8_t)((1 &lt;&lt; i) | (1 &lt;&lt; (i + 4)));
+        bool on = (state-&gt;mods &amp; mask) != 0;
+        int x = 4 + i * 16;
+        char letter[2] = {letters[i], &#x27;\0&#x27;};
+        if (on) {
+            nvm_fill(canvas, x, 1, 12, 11, NVM_FG);
+        }
+        nvm_text(canvas, x, 3, 12, &amp;lv_font_unscii_8, LV_TEXT_ALIGN_CENTER, on ? NVM_BG : NVM_FG,
+                 letter);
+    }
+
+#if IS_ENABLED(CONFIG_NICE_VIEW_MINIMAL_SHOW_WPM)
+    char wpm[10];
+    snprintf(wpm, sizeof(wpm), &quot;%u wpm&quot;, state-&gt;wpm);
+    nvm_text(canvas, 4, 15, 60, &amp;lv_font_unscii_8, LV_TEXT_ALIGN_RIGHT, NVM_FG, wpm);
+#endif
+
+    nvm_rotate_canvas(canvas, cbuf);
+}
+
+/* ---------- left battery ---------- */
+
+struct nvm_battery_state {
+    uint8_t level;
+    bool usb_present;
+};
+
+static void battery_update_cb(struct nvm_battery_state state) {
+    struct zmk_widget_status *widget;
+    SYS_SLIST_FOR_EACH_CONTAINER(&amp;widgets, widget, node) {
+        widget-&gt;state.battery = state.level;
+        widget-&gt;state.charging = state.usb_present;
+        draw_top(widget-&gt;obj, widget-&gt;cbuf, &amp;widget-&gt;state);
+    }
+}
+
+static struct nvm_battery_state battery_get_state(const zmk_event_t *eh) {
+    const struct zmk_battery_state_changed *ev = as_zmk_battery_state_changed(eh);
+    return (struct nvm_battery_state){
+        .level = (ev != NULL) ? ev-&gt;state_of_charge : zmk_battery_state_of_charge(),
+#if IS_ENABLED(CONFIG_USB_DEVICE_STACK)
+        .usb_present = zmk_usb_is_powered(),
+#endif
+    };
+}
+
+ZMK_DISPLAY_WIDGET_LISTENER(widget_nvm_battery, struct nvm_battery_state, battery_update_cb,
+                            battery_get_state)
+ZMK_SUBSCRIPTION(widget_nvm_battery, zmk_battery_state_changed);
+#if IS_ENABLED(CONFIG_USB_DEVICE_STACK)
+ZMK_SUBSCRIPTION(widget_nvm_battery, zmk_usb_conn_state_changed);
+#endif
+
+/* ---------- right battery (needs CONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING) ---------- */
+
+#if IS_ENABLED(CONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING)
+
+struct nvm_peripheral_battery_state {
+    uint8_t level;
+    bool valid;
+};
+
+static void peripheral_battery_update_cb(struct nvm_peripheral_battery_state state) {
+    struct zmk_widget_status *widget;
+    SYS_SLIST_FOR_EACH_CONTAINER(&amp;widgets, widget, node) {
+        widget-&gt;state.peripheral_battery = state.level;
+        widget-&gt;state.peripheral_battery_valid = state.valid;
+        draw_middle(widget-&gt;obj, widget-&gt;cbuf2, &amp;widget-&gt;state);
+    }
+}
+
+static struct nvm_peripheral_battery_state peripheral_battery_get_state(const zmk_event_t *eh) {
+    const struct zmk_peripheral_battery_state_changed *ev =
+        as_zmk_peripheral_battery_state_changed(eh);
+    if (ev != NULL) {
+        return (struct nvm_peripheral_battery_state){.level = ev-&gt;state_of_charge, .valid = true};
+    }
+    uint8_t level = 0;
+    int rc = zmk_split_central_get_peripheral_battery_level(0, &amp;level);
+    return (struct nvm_peripheral_battery_state){.level = level, .valid = rc == 0 &amp;&amp; level &gt; 0};
+}
+
+ZMK_DISPLAY_WIDGET_LISTENER(widget_nvm_peripheral_battery, struct nvm_peripheral_battery_state,
+                            peripheral_battery_update_cb, peripheral_battery_get_state)
+ZMK_SUBSCRIPTION(widget_nvm_peripheral_battery, zmk_peripheral_battery_state_changed);
+
+#endif
+
+/* ---------- Bluetooth profile / USB output ---------- */
+
+struct nvm_output_state {
+    struct zmk_endpoint_instance selected_endpoint;
+    int active_profile_index;
+    bool active_profile_connected;
+    bool active_profile_bonded;
+    bool profiles_bonded[NVM_MAX_PROFILES];
+};
+
+static void output_update_cb(struct nvm_output_state state) {
+    struct zmk_widget_status *widget;
+    SYS_SLIST_FOR_EACH_CONTAINER(&amp;widgets, widget, node) {
+        widget-&gt;state.selected_endpoint = state.selected_endpoint;
+        widget-&gt;state.active_profile_index = state.active_profile_index;
+        widget-&gt;state.active_profile_connected = state.active_profile_connected;
+        widget-&gt;state.active_profile_bonded = state.active_profile_bonded;
+        for (int i = 0; i &lt; NVM_MAX_PROFILES; i++) {
+            widget-&gt;state.profiles_bonded[i] = state.profiles_bonded[i];
+        }
+        draw_top(widget-&gt;obj, widget-&gt;cbuf, &amp;widget-&gt;state);
+    }
+}
+
+static struct nvm_output_state output_get_state(const zmk_event_t *_eh) {
+    struct nvm_output_state state = {
+        .selected_endpoint = zmk_endpoints_selected(),
+    };
+#if IS_ENABLED(CONFIG_ZMK_BLE)
+    state.active_profile_index = zmk_ble_active_profile_index();
+    state.active_profile_connected = zmk_ble_active_profile_is_connected();
+    state.active_profile_bonded = !zmk_ble_active_profile_is_open();
+    for (int i = 0; i &lt; MIN(NVM_MAX_PROFILES, ZMK_BLE_PROFILE_COUNT); i++) {
+        state.profiles_bonded[i] = !zmk_ble_profile_is_open(i);
+    }
+#endif
+    return state;
+}
+
+ZMK_DISPLAY_WIDGET_LISTENER(widget_nvm_output, struct nvm_output_state, output_update_cb,
+                            output_get_state)
+ZMK_SUBSCRIPTION(widget_nvm_output, zmk_endpoint_changed);
+#if IS_ENABLED(CONFIG_USB_DEVICE_STACK)
+ZMK_SUBSCRIPTION(widget_nvm_output, zmk_usb_conn_state_changed);
+#endif
+#if IS_ENABLED(CONFIG_ZMK_BLE)
+ZMK_SUBSCRIPTION(widget_nvm_output, zmk_ble_active_profile_changed);
+#endif
+
+/* ---------- layer ---------- */
+
+struct nvm_layer_state {
+    zmk_keymap_layer_index_t index;
+    const char *label;
+};
+
+static void layer_update_cb(struct nvm_layer_state state) {
+    struct zmk_widget_status *widget;
+    SYS_SLIST_FOR_EACH_CONTAINER(&amp;widgets, widget, node) {
+        widget-&gt;state.layer_index = state.index;
+        widget-&gt;state.layer_label = state.label;
+        draw_middle(widget-&gt;obj, widget-&gt;cbuf2, &amp;widget-&gt;state);
+    }
+}
+
+static struct nvm_layer_state layer_get_state(const zmk_event_t *eh) {
+    zmk_keymap_layer_index_t index = zmk_keymap_highest_layer_active();
+    return (struct nvm_layer_state){
+        .index = index, .label = zmk_keymap_layer_name(zmk_keymap_layer_index_to_id(index))};
+}
+
+ZMK_DISPLAY_WIDGET_LISTENER(widget_nvm_layer, struct nvm_layer_state, layer_update_cb,
+                            layer_get_state)
+ZMK_SUBSCRIPTION(widget_nvm_layer, zmk_layer_state_changed);
+
+/* ---------- modifiers ---------- */
+
+/* Tracked from key events, so it doesn&#x27;t depend on listener order. */
+static uint8_t nvm_held_mods;
+
+struct nvm_mods_state {
+    uint8_t mods;
+};
+
+static void mods_update_cb(struct nvm_mods_state state) {
+    struct zmk_widget_status *widget;
+    SYS_SLIST_FOR_EACH_CONTAINER(&amp;widgets, widget, node) {
+        if (widget-&gt;state.mods == state.mods) {
+            continue; /* skip redraws on ordinary keys */
+        }
+        widget-&gt;state.mods = state.mods;
+        draw_bottom(widget-&gt;obj, widget-&gt;cbuf3, &amp;widget-&gt;state);
+    }
+}
+
+static struct nvm_mods_state mods_get_state(const zmk_event_t *eh) {
+    const struct zmk_keycode_state_changed *ev = as_zmk_keycode_state_changed(eh);
+    if (ev != NULL &amp;&amp; is_mod(ev-&gt;usage_page, ev-&gt;keycode)) {
+        uint8_t bit = (uint8_t)(1 &lt;&lt; (ev-&gt;keycode - HID_USAGE_KEY_KEYBOARD_LEFTCONTROL));
+        if (ev-&gt;state) {
+            nvm_held_mods |= bit;
+        } else {
+            nvm_held_mods &amp;= (uint8_t)~bit;
+        }
+    }
+    return (struct nvm_mods_state){.mods = nvm_held_mods};
+}
+
+ZMK_DISPLAY_WIDGET_LISTENER(widget_nvm_mods, struct nvm_mods_state, mods_update_cb,
+                            mods_get_state)
+ZMK_SUBSCRIPTION(widget_nvm_mods, zmk_keycode_state_changed);
+
+/* ---------- words per minute ---------- */
+
+#if IS_ENABLED(CONFIG_NICE_VIEW_MINIMAL_SHOW_WPM)
+
+struct nvm_wpm_state {
+    uint8_t wpm;
+};
+
+static void wpm_update_cb(struct nvm_wpm_state state) {
+    struct zmk_widget_status *widget;
+    SYS_SLIST_FOR_EACH_CONTAINER(&amp;widgets, widget, node) {
+        widget-&gt;state.wpm = state.wpm;
+        draw_bottom(widget-&gt;obj, widget-&gt;cbuf3, &amp;widget-&gt;state);
+    }
+}
+
+static struct nvm_wpm_state wpm_get_state(const zmk_event_t *eh) {
+    return (struct nvm_wpm_state){.wpm = zmk_wpm_get_state()};
+}
+
+ZMK_DISPLAY_WIDGET_LISTENER(widget_nvm_wpm, struct nvm_wpm_state, wpm_update_cb, wpm_get_state)
+ZMK_SUBSCRIPTION(widget_nvm_wpm, zmk_wpm_state_changed);
+
+#endif
+
+/* ---------- setup ---------- */
+
+int zmk_widget_status_init(struct zmk_widget_status *widget, lv_obj_t *parent) {
+    widget-&gt;obj = lv_obj_create(parent);
+    lv_obj_set_size(widget-&gt;obj, 160, 68);
+
+    lv_obj_t *top = lv_canvas_create(widget-&gt;obj);
+    lv_obj_align(top, LV_ALIGN_TOP_RIGHT, 0, 0);
+    lv_canvas_set_buffer(top, widget-&gt;cbuf, NVM_CANVAS_SIZE, NVM_CANVAS_SIZE,
+                         LV_IMG_CF_TRUE_COLOR);
+
+    lv_obj_t *middle = lv_canvas_create(widget-&gt;obj);
+    lv_obj_align(middle, LV_ALIGN_TOP_LEFT, 24, 0);
+    lv_canvas_set_buffer(middle, widget-&gt;cbuf2, NVM_CANVAS_SIZE, NVM_CANVAS_SIZE,
+                         LV_IMG_CF_TRUE_COLOR);
+
+    lv_obj_t *bottom = lv_canvas_create(widget-&gt;obj);
+    lv_obj_align(bottom, LV_ALIGN_TOP_LEFT, -44, 0);
+    lv_canvas_set_buffer(bottom, widget-&gt;cbuf3, NVM_CANVAS_SIZE, NVM_CANVAS_SIZE,
+                         LV_IMG_CF_TRUE_COLOR);
+
+    /* Start with the mods row drawn even before the first key press */
+    widget-&gt;state.mods = 0xFF;
+
+    sys_slist_append(&amp;widgets, &amp;widget-&gt;node);
+    widget_nvm_battery_init();
+#if IS_ENABLED(CONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING)
+    widget_nvm_peripheral_battery_init();
+#else
+    draw_middle(widget-&gt;obj, widget-&gt;cbuf2, &amp;widget-&gt;state);
+#endif
+    widget_nvm_output_init();
+    widget_nvm_layer_init();
+    widget_nvm_mods_init();
+#if IS_ENABLED(CONFIG_NICE_VIEW_MINIMAL_SHOW_WPM)
+    widget_nvm_wpm_init();
+#endif
+
+    return 0;
+}
+
+lv_obj_t *zmk_widget_status_obj(struct zmk_widget_status *widget) { return widget-&gt;obj; }
+</code></pre>
+<div style="height:18px"></div>
+<div class="codehead"><span>boards/shields/nice_view_minimal/widgets/peripheral_status.h</span><button class="copy" data-t="z18">Copy</button></div>
+<pre><code id="z18">/*
+ * nice-view-minimal - right (peripheral) screen
+ * SPDX-License-Identifier: MIT
+ */
+
+#pragma once
+
+#include &lt;lvgl.h&gt;
+#include &lt;zephyr/kernel.h&gt;
+#include &quot;util.h&quot;
+
+struct nvm_peripheral_state {
+    uint8_t battery;
+    bool charging;
+    bool connected;
+};
+
+struct zmk_widget_status {
+    sys_snode_t node;
+    lv_obj_t *obj;
+    lv_color_t cbuf[NVM_CANVAS_SIZE * NVM_CANVAS_SIZE];
+    struct nvm_peripheral_state state;
+};
+
+int zmk_widget_status_init(struct zmk_widget_status *widget, lv_obj_t *parent);
+lv_obj_t *zmk_widget_status_obj(struct zmk_widget_status *widget);
+</code></pre>
+<div style="height:18px"></div>
+<div class="codehead"><span>boards/shields/nice_view_minimal/widgets/peripheral_status.c</span><button class="copy" data-t="z19">Copy</button></div>
+<pre><code id="z19">/*
+ * nice-view-minimal - right (peripheral) screen
+ *
+ * Portrait layout, 68 x 160 px:
+ *   top (y 0-67)    : battery percentage, bar, link to the left half
+ *   below (y 68-159): your 1-bit picture (widgets/art.c, made by tools/make_art.py)
+ *
+ * Based on ZMK&#x27;s nice_view shield (MIT, The ZMK Contributors)
+ * SPDX-License-Identifier: MIT
+ */
+
+#include &lt;stdio.h&gt;
+#include &lt;zephyr/kernel.h&gt;
+
+#include &lt;zephyr/logging/log.h&gt;
+LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
+
+#include &lt;zmk/battery.h&gt;
+#include &lt;zmk/display.h&gt;
+#include &lt;zmk/event_manager.h&gt;
+#include &lt;zmk/events/battery_state_changed.h&gt;
+#include &lt;zmk/events/split_peripheral_status_changed.h&gt;
+#include &lt;zmk/events/usb_conn_state_changed.h&gt;
+#include &lt;zmk/split/bluetooth/peripheral.h&gt;
+#include &lt;zmk/usb.h&gt;
+#include &lt;zmk/ble.h&gt;
+
+#include &quot;peripheral_status.h&quot;
+
+LV_IMG_DECLARE(nvm_art);
+
+static sys_slist_t widgets = SYS_SLIST_STATIC_INIT(&amp;widgets);
+
+static void draw_top(lv_obj_t *widget, lv_color_t cbuf[],
+                     const struct nvm_peripheral_state *state) {
+    lv_obj_t *canvas = lv_obj_get_child(widget, 1); /* child 0 is the picture */
+    nvm_fill(canvas, 0, 0, NVM_CANVAS_SIZE, NVM_CANVAS_SIZE, NVM_BG);
+
+    char text[8];
+    snprintf(text, sizeof(text), &quot;%u%%%s&quot;, state-&gt;battery, state-&gt;charging ? &quot;+&quot; : &quot;&quot;);
+    nvm_text(canvas, 0, 8, NVM_CANVAS_SIZE, &amp;lv_font_montserrat_18, LV_TEXT_ALIGN_CENTER, NVM_FG,
+             text);
+    nvm_bar(canvas, 14, 32, 40, 4, state-&gt;battery);
+    nvm_text(canvas, 0, 44, NVM_CANVAS_SIZE, &amp;lv_font_unscii_8, LV_TEXT_ALIGN_CENTER, NVM_FG,
+             state-&gt;connected ? &quot;LINKED&quot; : &quot;NO LINK&quot;);
+
+    nvm_rotate_canvas(canvas, cbuf);
+}
+
+/* ---------- battery ---------- */
+
+struct nvm_battery_state {
+    uint8_t level;
+    bool usb_present;
+};
+
+static void battery_update_cb(struct nvm_battery_state state) {
+    struct zmk_widget_status *widget;
+    SYS_SLIST_FOR_EACH_CONTAINER(&amp;widgets, widget, node) {
+        widget-&gt;state.battery = state.level;
+        widget-&gt;state.charging = state.usb_present;
+        draw_top(widget-&gt;obj, widget-&gt;cbuf, &amp;widget-&gt;state);
+    }
+}
+
+static struct nvm_battery_state battery_get_state(const zmk_event_t *eh) {
+    const struct zmk_battery_state_changed *ev = as_zmk_battery_state_changed(eh);
+    return (struct nvm_battery_state){
+        .level = (ev != NULL) ? ev-&gt;state_of_charge : zmk_battery_state_of_charge(),
+#if IS_ENABLED(CONFIG_USB_DEVICE_STACK)
+        .usb_present = zmk_usb_is_powered(),
+#endif
+    };
+}
+
+ZMK_DISPLAY_WIDGET_LISTENER(widget_nvm_battery, struct nvm_battery_state, battery_update_cb,
+                            battery_get_state)
+ZMK_SUBSCRIPTION(widget_nvm_battery, zmk_battery_state_changed);
+#if IS_ENABLED(CONFIG_USB_DEVICE_STACK)
+ZMK_SUBSCRIPTION(widget_nvm_battery, zmk_usb_conn_state_changed);
+#endif
+
+/* ---------- link to the left half ---------- */
+
+struct nvm_link_state {
+    bool connected;
+};
+
+static void link_update_cb(struct nvm_link_state state) {
+    struct zmk_widget_status *widget;
+    SYS_SLIST_FOR_EACH_CONTAINER(&amp;widgets, widget, node) {
+        widget-&gt;state.connected = state.connected;
+        draw_top(widget-&gt;obj, widget-&gt;cbuf, &amp;widget-&gt;state);
+    }
+}
+
+static struct nvm_link_state link_get_state(const zmk_event_t *_eh) {
+    return (struct nvm_link_state){.connected = zmk_split_bt_peripheral_is_connected()};
+}
+
+ZMK_DISPLAY_WIDGET_LISTENER(widget_nvm_link, struct nvm_link_state, link_update_cb,
+                            link_get_state)
+ZMK_SUBSCRIPTION(widget_nvm_link, zmk_split_peripheral_status_changed);
+
+/* ---------- setup ---------- */
+
+int zmk_widget_status_init(struct zmk_widget_status *widget, lv_obj_t *parent) {
+    widget-&gt;obj = lv_obj_create(parent);
+    lv_obj_set_size(widget-&gt;obj, 160, 68);
+
+    /* Picture first, so the status block draws on top of it */
+    lv_obj_t *art = lv_img_create(widget-&gt;obj);
+    lv_img_set_src(art, &amp;nvm_art);
+    lv_obj_align(art, LV_ALIGN_TOP_LEFT, 0, 0);
+
+    lv_obj_t *top = lv_canvas_create(widget-&gt;obj);
+    lv_obj_align(top, LV_ALIGN_TOP_RIGHT, 0, 0);
+    lv_canvas_set_buffer(top, widget-&gt;cbuf, NVM_CANVAS_SIZE, NVM_CANVAS_SIZE,
+                         LV_IMG_CF_TRUE_COLOR);
+
+    sys_slist_append(&amp;widgets, &amp;widget-&gt;node);
+    widget_nvm_battery_init();
+    widget_nvm_link_init();
+
+    return 0;
+}
+
+lv_obj_t *zmk_widget_status_obj(struct zmk_widget_status *widget) { return widget-&gt;obj; }
+</code></pre>
+<div style="height:18px"></div>
+<div class="codehead"><span>boards/shields/nice_view_minimal/widgets/art.c</span><button class="copy" data-t="z20">Copy</button></div>
+<pre><code id="z20">/* Generated by tools/make_art.py - right-screen picture, 92x68 landscape */
+#include &lt;lvgl.h&gt;
+
+#ifndef LV_ATTRIBUTE_MEM_ALIGN
+#define LV_ATTRIBUTE_MEM_ALIGN
+#endif
+
+const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST uint8_t nvm_art_map[] = {
+#if CONFIG_NICE_VIEW_MINIMAL_INVERTED
+    0xff, 0xff, 0xff, 0xff, /* index 0: ink */
+    0x00, 0x00, 0x00, 0xff, /* index 1: background */
+#else
+    0x00, 0x00, 0x00, 0xff, /* index 0: ink */
+    0xff, 0xff, 0xff, 0xff, /* index 1: background */
+#endif
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xf8, 0x7f, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xf8, 0x3f, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0x80, 0x00, 0x1f, 0xf8, 0x0f, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0x80, 0x00, 0x03, 0xf0, 0x07, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0x80, 0x00, 0x01, 0xe0, 0x03, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0x80, 0x00, 0x00, 0xe0, 0x01, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0x80, 0x00, 0x00, 0x00, 0x01, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0x80, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0x80, 0x00, 0x00, 0x00, 0x00, 0x7f, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0x80, 0x00, 0x00, 0x00, 0x00, 0x7f, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xc0, 0x01, 0x80, 0x3f, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xf8, 0x03, 0xc0, 0x3f, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xfc, 0x07, 0xc0, 0x3f, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xfe, 0x0f, 0xe0, 0x3f, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x1f, 0xe0, 0x1f, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xe0, 0x1f, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xe0, 0x1f, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xf0, 0x1f, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xf0, 0x1f, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xe0, 0x1f, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xe0, 0x1f, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xe0, 0x1f, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xe0, 0x1f, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xc0, 0x3f, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x80, 0x3f, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00, 0x3f, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xf8, 0x00, 0x7f, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0x80, 0x00, 0x00, 0x00, 0x00, 0x7f, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0x80, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0x80, 0x00, 0x00, 0x00, 0x01, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0x80, 0x00, 0x00, 0x00, 0x03, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0x80, 0x00, 0x00, 0x00, 0x07, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0x80, 0x00, 0x00, 0x00, 0x0f, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0x80, 0x00, 0x00, 0x00, 0x3f, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0x80, 0x00, 0x00, 0x01, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff
+};
+
+const lv_img_dsc_t nvm_art = {
+    .header.cf = LV_IMG_CF_INDEXED_1BIT,
+    .header.always_zero = 0,
+    .header.reserved = 0,
+    .header.w = 92,
+    .header.h = 68,
+    .data_size = sizeof(nvm_art_map),
+    .data = nvm_art_map,
+};
+</code></pre>
+<div style="height:18px"></div>
+<div class="codehead"><span>tools/make_art.py</span><button class="copy" data-t="z21">Copy</button></div>
+<pre><code id="z21">#!/usr/bin/env python3
+&quot;&quot;&quot;Make the right-screen picture for nice-view-minimal.
+
+Draws your image in the nice!view&#x27;s portrait orientation (68 wide x 92 tall,
+the area under the battery) and writes widgets/art.c as an LVGL 1-bit image.
+
+Usage:
+  python3 make_art.py --text &quot;ก&quot; --font /path/to/ThaiFont.otf     # a letter
+  python3 make_art.py --image my_picture.png                       # any picture
+Then rebuild the firmware.
+&quot;&quot;&quot;
+import argparse
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+W, H = 68, 92  # portrait area under the battery block
+
+
+def from_text(text, font_path, size):
+    img = Image.new(&quot;L&quot;, (W, H), 255)
+    d = ImageDraw.Draw(img)
+    font = ImageFont.truetype(font_path, size)
+    l, t, r, b = d.textbbox((0, 0), text, font=font)
+    d.text(((W - (r - l)) / 2 - l, (H - (b - t)) / 2 - t), text, font=font, fill=0)
+    return img
+
+
+def from_image(path):
+    img = Image.open(path).convert(&quot;L&quot;)
+    img = ImageOps.contain(img, (W, H))
+    canvas = Image.new(&quot;L&quot;, (W, H), 255)
+    canvas.paste(img, ((W - img.width) // 2, (H - img.height) // 2))
+    return canvas
+
+
+def to_c(portrait):
+    bw = portrait.point(lambda p: 255 if p &gt; 127 else 0, &quot;1&quot;)
+    # The panel is landscape 160x68: portrait (x, y) -&gt; landscape (91 - y, x)
+    land = bw.transpose(Image.Transpose.ROTATE_270)  # rotate clockwise: 92 wide x 68 tall
+    lw, lh = land.size
+    px = land.load()
+    rows = []
+    for y in range(lh):
+        row, byte, n = [], 0, 0
+        for x in range(lw):
+            bit = 1 if px[x, y] else 0  # 1 = background, 0 = ink
+            byte = (byte &lt;&lt; 1) | bit
+            n += 1
+            if n == 8:
+                row.append(byte); byte, n = 0, 0
+        if n:
+            row.append((byte &lt;&lt; (8 - n)) | ((1 &lt;&lt; (8 - n)) - 1))
+        rows.append(row)
+    data = &quot;,\n    &quot;.join(&quot;, &quot;.join(f&quot;0x{b:02x}&quot; for b in r) for r in rows)
+    return f&quot;&quot;&quot;/* Generated by tools/make_art.py - right-screen picture, {lw}x{lh} landscape */
+#include &lt;lvgl.h&gt;
+
+#ifndef LV_ATTRIBUTE_MEM_ALIGN
+#define LV_ATTRIBUTE_MEM_ALIGN
+#endif
+
+const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST uint8_t nvm_art_map[] = {{
+#if CONFIG_NICE_VIEW_MINIMAL_INVERTED
+    0xff, 0xff, 0xff, 0xff, /* index 0: ink */
+    0x00, 0x00, 0x00, 0xff, /* index 1: background */
+#else
+    0x00, 0x00, 0x00, 0xff, /* index 0: ink */
+    0xff, 0xff, 0xff, 0xff, /* index 1: background */
+#endif
+    {data}
+}};
+
+const lv_img_dsc_t nvm_art = {{
+    .header.cf = LV_IMG_CF_INDEXED_1BIT,
+    .header.always_zero = 0,
+    .header.reserved = 0,
+    .header.w = {lw},
+    .header.h = {lh},
+    .data_size = sizeof(nvm_art_map),
+    .data = nvm_art_map,
+}};
+&quot;&quot;&quot;
+
+
+if __name__ == &quot;__main__&quot;:
+    ap = argparse.ArgumentParser()
+    ap.add_argument(&quot;--text&quot;)
+    ap.add_argument(&quot;--font&quot;)
+    ap.add_argument(&quot;--size&quot;, type=int, default=72)
+    ap.add_argument(&quot;--image&quot;)
+    ap.add_argument(&quot;--out&quot;, default=str(Path(__file__).resolve().parent.parent
+                                         / &quot;boards/shields/nice_view_minimal/widgets/art.c&quot;))
+    ap.add_argument(&quot;--preview&quot;, help=&quot;also save a PNG preview&quot;)
+    a = ap.parse_args()
+    img = from_image(a.image) if a.image else from_text(a.text or &quot;ก&quot;, a.font, a.size)
+    Path(a.out).write_text(to_c(img))
+    if a.preview:
+        img.point(lambda p: 255 if p &gt; 127 else 0).resize((W * 4, H * 4), Image.NEAREST).save(a.preview)
+    print(&quot;wrote&quot;, a.out)
+</code></pre>
+<div style="height:18px"></div>
+</details>
+</div></section>
+
+<script>
+{
+const LY={
+base:{l:[['Tab','q','w','e','r','t'],['LANG','a','s','d','f','g'],['Shift','z','x','c','v','b'],['Win','Fn1','Space']],
+      r:[['y','u','i','o','p','['],['h','j','k','l',';',"'"],['n','m',',','.','/',']'],['Bksp','Fn2','Enter']]},
+fn1:{l:[['`','1','2','3','4','5'],['Esc','Home','PgUp','PgDn','End',''],['','','','','',''],['','','']],
+     r:[['6','7','8','9','0','-'],['Left','Down','Up','Right','\\','='],['','','','','','Del'],['','','']]},
+fn2:{l:[['F1','F2','F3','F4','F5','F6'],['F7','F8','F9','F10','F11','F12'],['BT1','BT2','BT3','VolDn','VolUp','Play'],['UNLOCK','','']],
+     r:[['KP/','KP7','KP8','KP9','KP-','BTCLR'],['KP*','KP4','KP5','KP6','KP+','OUT'],['KP0','KP1','KP2','KP3','KP.','KPEnter'],['','','']]}
+};
+const HOLD={l10:'Ctrl',r25:'⇧',r32:'Alt'};
+const LDESC={base:'Base layer for both languages. Yellow-topped keys do something else when held: Ctrl, Shift and Alt.',fn1:'Hold Fn1 (left thumb) for a full number row from ` to -. In Thai: _ ๅ / - ภ ถ ุ ึ ค ต จ ข. Arrows are on H J K L, with \\ (ฃ) and = (ช) beside them.',fn2:'Hold Fn2 (right thumb) for a numpad that sends keypad codes, so digits stay digits in Thai. F1–F12 and the Bluetooth profiles are on the left.'};
+const LNAME={base:'Base',fn1:'Fn1',fn2:'Fn2'};
+const USS={'`':'~','1':'!','2':'@','3':'#','4':'$','5':'%','6':'^','7':'&','8':'*','9':'(','0':')','-':'_','=':'+','[':'{',']':'}','\\':'|',';':':',"'":'"',',':'<','.':'>','/':'?'};
+const TH={'`':['_','%'],'1':['ๅ','+'],'2':['/','๑'],'3':['-','๒'],'4':['ภ','๓'],'5':['ถ','๔'],'6':['ุ','ู'],'7':['ึ','฿'],'8':['ค','๕'],'9':['ต','๖'],'0':['จ','๗'],'-':['ข','๘'],'=':['ช','๙'],q:['ๆ','๐'],w:['ไ','"'],e:['ำ','ฎ'],r:['พ','ฑ'],t:['ะ','ธ'],y:['ั','ํ'],u:['ี','๊'],i:['ร','ณ'],o:['น','ฯ'],p:['ย','ญ'],'[':['บ','ฐ'],']':['ล',','],'\\':['ฃ','ฅ'],a:['ฟ','ฤ'],s:['ห','ฆ'],d:['ก','ฏ'],f:['ด','โ'],g:['เ','ฌ'],h:['้','็'],j:['่','๋'],k:['า','ษ'],l:['ส','ศ'],';':['ว','ซ'],"'":['ง','.'],z:['ผ','('],x:['ป',')'],c:['แ','ฉ'],v:['อ','ฮ'],b:['ิ','ฺ'],n:['ื','์'],m:['ท','?'],',':['ม','ฒ'],'.':['ใ','ฬ'],'/':['ฝ','ฦ']};
+const KP={KP0:'0',KP1:'1',KP2:'2',KP3:'3',KP4:'4',KP5:'5',KP6:'6',KP7:'7',KP8:'8',KP9:'9','KP.':'.','KP/':'/','KP*':'*','KP-':'-','KP+':'+'};
+const LAB={Tab:'Tab',Shift:'⇧ Shift',Win:'Win ⌘',Fn1:'Fn1',Fn2:'Fn2',Space:'Space',Bksp:'⌫',Enter:'Enter',Del:'Del',Esc:'Esc',LANG:'EN⇄TH',Home:'Home',End:'End',PgUp:'PgUp',PgDn:'PgDn',Left:'←',Down:'↓',Up:'↑',Right:'→',KPEnter:'Enter',VolDn:'Vol−',VolUp:'Vol+',Play:'⏯',BT1:'BT1',BT2:'BT2',BT3:'BT3',BTCLR:'BT clr',OUT:'USB⇄BT',UNLOCK:'Studio unlock'};
+const SL=[.38,.38,.12,0,.12,.2],SR=[.2,.12,0,.12,.38,.38];
+const TL=[{x:3.15,y:3.45,a:0},{x:4.15,y:3.52,a:7},{x:5.08,y:3.75,a:17}];
+const COMB=/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/;
+const st={ly:'base',lang:'th',sh:false,hi:null};
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const disp=ch=>COMB.test(ch)?'◌'+ch:ch;
+const lab=k=>LAB[k]||k;
+const printable=k=>k in TH;
+const us=(k,s)=>/^[a-z]$/.test(k)?(s?k.toUpperCase():k):(k in USS?(s?USS[k]:k):null);
+const out=(k,lang,s)=>{if(!k)return null;if(k in KP)return KP[k];if(!printable(k))return null;return lang==='th'?TH[k][s?1:0]:us(k,s)};
+const pos=(s,r,c)=>{if(r<3){const g=(s==='l'?SL:SR)[c];return{x:c,y:r+g,a:0}}
+ if(s==='l')return TL[c];const m=TL[2-c];return{x:5-m.x,y:m.y,a:-m.a}};
+const keyName=(s,r,c)=>{const b=LY.base[s][r][c];return printable(b)?us(b,false).toUpperCase():lab(b)};
+const isNew=(ly,k)=>(ly==='base'&&['LANG','[',']'].includes(k))||(ly==='fn1'&&/^[0-9`=\\-]$/.test(k));
+const board=document.getElementById('board'),Lh=document.getElementById('L'),Rh=document.getElementById('R');
+const det=document.getElementById('det'),chips=document.getElementById('chips'),find=document.getElementById('find');
+
+function keyHTML(s,r,c){
+ const p=pos(s,r,c),own=LY[st.ly][s][r][c],b=LY.base[s][r][c],k=own||b;
+ const heldKey={fn1:'Fn1',fn2:'Fn2'}[st.ly];
+ const held=!own&&heldKey&&b===heldKey;
+ const o=held?null:out(k,st.lang,st.sh);
+ const main=o!=null?disp(o):lab(k);
+ const hold=st.ly==='base'?HOLD[s+r+c]:null;
+ let corner='';
+ if(printable(k)){const x=out(k,st.lang==='th'?'en':'th',st.sh);corner=x?disp(x):''}
+ else if(k in KP)corner='pad';
+ const cls=['key'];
+ if(!own&&!held)cls.push('tr');
+ if(held)cls.push('held');
+ if(own&&isNew(st.ly,k))cls.push('new');
+ if(o==null&&main.length>3)cls.push('sm');
+ if(hold)cls.push('has-h');
+ if(st.hi===s+r+c)cls.push('hi');
+ const aria=keyName(s,r,c)+' key: '+main+(hold?', hold for '+(hold==='⇧'?'Shift':hold):'');
+ return `<button class="${cls.join(' ')}" data-p="${s}${r}${c}" style="left:calc(var(--u)*${p.x});top:calc(var(--u)*${p.y});transform:rotate(${p.a}deg)" aria-label="${esc(aria)}">${hold?`<i class="h">${esc(hold)}</i>`:''}<b class="m">${esc(main)}</b><i class="c">${hold?'':esc(corner)}</i></button>`;
+}
+function renderBoard(){
+ board.className='board ly-'+st.ly+(board.classList.contains('roomy')?' roomy':'');
+ for(const [s,el] of [['l',Lh],['r',Rh]]){
+  let h='';LY.base[s].forEach((row,r)=>row.forEach((_,c)=>{h+=keyHTML(s,r,c)}));
+  el.innerHTML=h;
+ }
+}
+function sync(){
+ for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',b.dataset.ly===st.ly);
+ for(const b of document.querySelectorAll('#langs button'))b.setAttribute('aria-pressed',b.dataset.lang===st.lang);
+ document.getElementById('shift').setAttribute('aria-pressed',st.sh);
+ document.getElementById('ldesc').textContent=LDESC[st.ly];
+ renderBoard();
+}
+function describe(k){
+ if(k in KP)return `${KP[k]} (numpad code, same in both languages)`;
+ if(printable(k))return `English ${us(k,false)} ${us(k,true)} · Thai ${disp(TH[k][0])} ${disp(TH[k][1])}`;
+ return lab(k);
+}
+function detail(s,r,c){
+ const hold=HOLD[s+r+c];
+ const items=['base','fn1','fn2'].map(ly=>{const k=LY[ly][s][r][c];return k?`<li><b>${LNAME[ly]}:</b> ${esc(describe(k))}${ly==='base'&&hold?' · hold for '+esc(hold==='⇧'?'Shift':hold):''}</li>`:''}).join('');
+ det.innerHTML=`<strong>${esc(keyName(s,r,c))} position</strong> <span style="color:#a6abb2">(unshifted, then shifted)</span><ul>${items}</ul>`;
+}
+function locate(ch){
+ const langs=/[\u0E00-\u0E7F]/.test(ch)?['th']:['en','th'];const res=[];
+ for(const lang of langs){
+  let hit=null;
+  search:for(const ly of ['base','fn1','fn2'])for(const s of ['l','r'])for(let r=0;r<4;r++)for(let c=0;c<LY[ly][s][r].length;c++){
+   const k=LY[ly][s][r][c];if(!k)continue;
+   for(const sh of [false,true]){if(sh&&(k in KP))continue;if(out(k,lang,sh)===ch){hit={ly,s,r,c,sh,lang};break search}}
+  }
+  if(hit)res.push(hit);
+ }
+ return res;
+}
+const steps=h=>[h.ly!=='base'?'hold '+LNAME[h.ly]:'',h.sh?'Shift':'',keyName(h.s,h.r,h.c)].filter(Boolean).join(' + ');
+let hits=[];
+function renderChips(){
+ const seen=new Set();hits=[];let h='';
+ for(const ch of Array.from(find.value)){
+  if(ch.trim()===''||seen.has(ch)||seen.size>=24)continue;seen.add(ch);
+  const found=locate(ch);
+  if(!found.length){h+=`<span class="chip miss"><span class="ch">${esc(disp(ch))}</span>Not on US or Kedmanee</span>`;continue}
+  for(const f of found){hits.push(f);h+=`<button class="chip" data-i="${hits.length-1}"><span class="ch">${esc(disp(ch))}</span>${f.lang==='th'?'ไทย':'EN'} · ${esc(steps(f))}</button>`}
+ }
+ chips.innerHTML=h||'<span style="color:#a6abb2">Type a character to find its key.</span>';
+}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.ly=b.dataset.ly;st.hi=null;sync()});
+document.getElementById('langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.lang=b.dataset.lang;sync()});
+document.getElementById('shift').addEventListener('click',()=>{st.sh=!st.sh;sync()});
+board.addEventListener('click',e=>{const k=e.target.closest('.key');if(!k)return;const p=k.dataset.p;st.hi=p;renderBoard();detail(p[0],+p[1],+p[2])});
+chips.addEventListener('click',e=>{const b=e.target.closest('button.chip');if(!b)return;const f=hits[+b.dataset.i];st.ly=f.ly;st.lang=f.lang;st.sh=f.sh;st.hi=f.s+f.r+f.c;sync();detail(f.s,f.r,f.c);board.scrollIntoView({behavior:'smooth',block:'center'})});
+find.addEventListener('input',renderChips);
+const roomyObs=new ResizeObserver(()=>{board.classList.toggle('roomy',Lh.clientWidth/6>=50)});
+roomyObs.observe(Lh);
+sync();renderChips();
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{for(const b of document.querySelectorAll('.copy'))b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.t).textContent);b.textContent='Copied'}catch(e){b.textContent='Select the code to copy'}setTimeout(()=>{b.textContent='Copy'},2000)})}
+</script>
+</body>
+</html>
