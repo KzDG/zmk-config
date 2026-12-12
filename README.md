@@ -1,8 +1,8 @@
 # KGZ keyboard configs
 
-English + Thai keymaps for split keyboards. **Each keyboard lives on its own branch.** Pick one below, or use the branch menu at the top-left of the file list on GitHub.
+English + Thai keymaps for split keyboards: Corne, Keychron Orca echo and Lily58. **Each keyboard lives on its own branch.** Pick one below, or use the branch menu at the top-left of the file list on GitHub.
 
-**Go to:** [**Corne**](https://github.com/KzDG/zmk-config/tree/CORNE-6-en-th-custom-screen) · [**Keychron Orca echo**](https://github.com/KzDG/zmk-config/tree/ORCA-ECHO-en-th-keymap) · [Original stock config](#master-original-stock-config)
+**Go to:** [**Corne**](https://github.com/KzDG/zmk-config/tree/CORNE-6-en-th-custom-screen) · [**Keychron Orca echo**](https://github.com/KzDG/zmk-config/tree/ORCA-ECHO-en-th-keymap) · [**Lily58**](https://github.com/KzDG/zmk-config/tree/LILY58-en-th-keymap) · [Original stock config](#master-original-stock-config)
 
 ---
 
@@ -45,6 +45,26 @@ English + Thai keymaps for split keyboards. **Each keyboard lives on its own bra
 
 ---
 
+## Lily58: English + Thai, every Thai letter on the base layer
+
+**Branch:** [`LILY58-en-th-keymap`](https://github.com/KzDG/zmk-config/tree/LILY58-en-th-keymap)
+
+[![Lily58 base layer](https://github.com/KzDG/zmk-config/raw/LILY58-en-th-keymap/docs/img/lily58-layer-base.svg)](https://github.com/KzDG/zmk-config/tree/LILY58-en-th-keymap)
+
+- 58-key Lily58, **nice!nano v2**
+- Full number row, so every Kedmanee key is on the base layer, with no layer key for Thai
+- 3 layers: Base, Lower (numpad, arrows, F-keys), Raise (Bluetooth 1–5, system, Studio unlock)
+- ZMK v0.3.0, **firmware built by GitHub Actions**
+
+| | |
+|---|---|
+| Read the guide | [README](https://github.com/KzDG/zmk-config/blob/LILY58-en-th-keymap/README.md) |
+| Get the firmware | [Actions runs for this branch](https://github.com/KzDG/zmk-config/actions?query=branch%3ALILY58-en-th-keymap) → latest run → **firmware** |
+| Interactive keymap | [`docs/lily58-en-th-keymap.html`](https://github.com/KzDG/zmk-config/blob/LILY58-en-th-keymap/docs/lily58-en-th-keymap.html) (download and open in a browser) |
+| Download the branch | [ZIP](https://github.com/KzDG/zmk-config/archive/refs/heads/LILY58-en-th-keymap.zip) |
+
+---
+
 ## `master`: original stock config
 
 This branch still holds the original Corne config it was forked with: the stock 3-layer keymap (Base, Lower, Raise), the stock nice!view screen, and ZMK `main`. The English + Thai setup is on the Corne branch above.
@@ -61,6 +81,7 @@ This branch still holds the original Corne config it was forked with: the stock 
 git fetch origin
 git switch CORNE-6-en-th-custom-screen   # Corne
 git switch ORCA-ECHO-en-th-keymap        # Orca echo
+git switch LILY58-en-th-keymap           # Lily58
 git switch master                        # this overview
 ```
 
@@ -68,4 +89,5 @@ git switch master                        # this overview
 |---|---|---|
 | [`CORNE-6-en-th-custom-screen`](https://github.com/KzDG/zmk-config/tree/CORNE-6-en-th-custom-screen) | Corne 42-key, nice!nano v2, nice!view | GitHub Actions, ZMK v0.3.0 |
 | [`ORCA-ECHO-en-th-keymap`](https://github.com/KzDG/zmk-config/tree/ORCA-ECHO-en-th-keymap) | Keychron Orca echo 49-key + trackball | Keychron Launcher |
+| [`LILY58-en-th-keymap`](https://github.com/KzDG/zmk-config/tree/LILY58-en-th-keymap) | Lily58 58-key, nice!nano v2 | GitHub Actions, ZMK v0.3.0 |
 | `master` | This overview, plus the original stock Corne config | GitHub Actions, ZMK `main` |
